@@ -19,13 +19,37 @@ from .pipeline_manager import CVResult, PipelineManager
 logger = logging.getLogger("uwr-cam-engine")
 
 
+class ColorFormatter(logging.Formatter):
+    """Custom logging formatter adding ANSI color codes for error and warning logs."""
+
+    COLORS = {
+        logging.ERROR: "\033[91m",     # Red
+        logging.CRITICAL: "\033[91m",  # Red
+        logging.WARNING: "\033[93m",   # Yellow
+    }
+    RESET = "\033[0m"
+
+    def format(self, record: logging.LogRecord) -> str:
+        formatted = super().format(record)
+        color = self.COLORS.get(record.levelno)
+        if color:
+            return f"{color}{formatted}{self.RESET}"
+        return formatted
+
+
 def setup_logging(level_name: str = "INFO") -> None:
-    """Configure structured console logging."""
+    """Configure structured console logging with colored errors."""
     level = getattr(logging, level_name.upper(), logging.INFO)
+    handler = logging.StreamHandler(sys.stdout)
+    handler.setFormatter(
+        ColorFormatter(
+            fmt="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+            datefmt="%Y-%m-%d %H:%M:%S",
+        )
+    )
     logging.basicConfig(
         level=level,
-        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-        datefmt="%Y-%m-%d %H:%M:%S",
+        handlers=[handler],
         force=True,
     )
 
@@ -375,11 +399,11 @@ class EngineSupervisor:
                                         lat = float(getattr(res, "inference_time_ms", 0.0))
 
                                     if lat > 0:
-                                        lat_str = f", {lat:.1f}ms"
+                                        lat_str = f", {int(round(lat)):02d}ms"
                                 except (TypeError, ValueError, AttributeError):
                                     pass
                                 cam_lines.append(
-                                    f"{cid.upper()}: {res.score:.2f} [Ball: {res.ball_confidence:.2f}, Motion: {res.motion_score:.2f}{lat_str}]"
+                                    f"{cid.upper()}: {res.score:.1f} [Ball: {res.ball_confidence:.1f}, Motion: {res.motion_score:.1f}{lat_str}]"
                                 )
                             else:
                                 cam_lines.append(f"{cid.upper()}: --")

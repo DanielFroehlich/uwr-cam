@@ -55,11 +55,11 @@ overlay:
   enabled: true                    # Enable live metrics overlay
   source_name: "CV_Scores_Overlay" # Name of OBS text source
   update_interval_sec: 0.1         # Update frequency in seconds
-  font_face: "Helvetica"
-  font_size: 36
-  font_style: "Bold"
-  outline: true
-  drop_shadow: true
+  font_face: "Menlo"               # Monospace font prevents text jittering (e.g. Menlo, Monaco, Courier New)
+  font_size: 20
+  font_style: ""
+  outline: false
+  drop_shadow: false
 
 # Real-time ball tracking marker overlay in OBS
 marker:
@@ -73,7 +73,7 @@ marker:
 cameras:
   - id: "cam1"
     name: "Underwater Goal Left"
-    rtsp_url: "rtsp://uwr-cam1:554/user=admin&password=&channel=1&stream=0.sdp?"
+    rtsp_url: "rtsp://uwr-cam1:554/user=admin&password=&channel=1&stream=1.sdp?"
     obs_scene: "auto-cam1"
 
   - id: "cam2"

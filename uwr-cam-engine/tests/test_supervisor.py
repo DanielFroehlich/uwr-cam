@@ -249,8 +249,8 @@ async def test_supervisor_overlay_updates(mock_supervisor):
     assert call_args[0][0] == sup.config.overlay.source_name
     text_content = call_args[0][1]
     assert "CV SCORES" in text_content
-    assert "CAM1: 0.88" in text_content
-    assert "CAM2: 0.20" in text_content
+    assert "CAM1: 0.9" in text_content
+    assert "CAM2: 0.2" in text_content
     assert call_args[1]["font_settings"]["font"]["face"] == sup.config.overlay.font_face
 
     await sup.stop()
@@ -266,8 +266,8 @@ async def test_supervisor_overlay_includes_model_latency(mock_supervisor):
     sup.config.ball_detector.enabled = True
 
     mock_pipeline_mgr.process_tick.return_value = {
-        "cam1": MagicMock(score=0.88, motion_score=0.30, ball_confidence=0.85, inference_time_ms=12.4),
-        "cam2": MagicMock(score=0.20, motion_score=0.15, ball_confidence=0.00, inference_time_ms=11.6),
+        "cam1": MagicMock(score=0.88, motion_score=0.30, ball_confidence=0.85, inference_time_ms=10.4),
+        "cam2": MagicMock(score=0.20, motion_score=0.15, ball_confidence=0.00, inference_time_ms=4.2),
     }
 
     await sup.start()
@@ -280,9 +280,9 @@ async def test_supervisor_overlay_includes_model_latency(mock_supervisor):
     # Header contains active scene without Model latency
     assert "CV SCORES [Active: base]" in text_content
     assert "Model:" not in text_content.splitlines()[0]
-    # Per-camera latency
-    assert "CAM1: 0.88 [Ball: 0.85, Motion: 0.30, 12.4ms]" in text_content
-    assert "CAM2: 0.20 [Ball: 0.00, Motion: 0.15, 11.6ms]" in text_content
+    # Per-camera latency formatted as double digit ms with leading zero (e.g. '10ms' or '04ms')
+    assert "CAM1: 0.9 [Ball: 0.8, Motion: 0.3, 10ms]" in text_content
+    assert "CAM2: 0.2 [Ball: 0.0, Motion: 0.1, 04ms]" in text_content
 
     await sup.stop()
 
@@ -506,6 +506,61 @@ def test_main_handles_configuration_error(mocker):
     main()
 
     mock_exit.assert_called_once_with(1)
+
+
+def test_color_formatter_error_and_critical():
+    import logging
+    from src.main import ColorFormatter
+
+    formatter = ColorFormatter(fmt="%(levelname)s: %(message)s")
+
+    err_record = logging.LogRecord(
+        name="test", level=logging.ERROR, pathname="", lineno=0,
+        msg="an error occurred", args=(), exc_info=None
+    )
+    formatted_err = formatter.format(err_record)
+    assert formatted_err == "\033[91mERROR: an error occurred\033[0m"
+
+    crit_record = logging.LogRecord(
+        name="test", level=logging.CRITICAL, pathname="", lineno=0,
+        msg="a critical failure", args=(), exc_info=None
+    )
+    formatted_crit = formatter.format(crit_record)
+    assert formatted_crit == "\033[91mCRITICAL: a critical failure\033[0m"
+
+
+def test_color_formatter_warning_and_info():
+    import logging
+    from src.main import ColorFormatter
+
+    formatter = ColorFormatter(fmt="%(levelname)s: %(message)s")
+
+    warn_record = logging.LogRecord(
+        name="test", level=logging.WARNING, pathname="", lineno=0,
+        msg="warning message", args=(), exc_info=None
+    )
+    formatted_warn = formatter.format(warn_record)
+    assert formatted_warn == "\033[93mWARNING: warning message\033[0m"
+
+    info_record = logging.LogRecord(
+        name="test", level=logging.INFO, pathname="", lineno=0,
+        msg="info message", args=(), exc_info=None
+    )
+    formatted_info = formatter.format(info_record)
+    assert formatted_info == "INFO: info message"
+    assert "\033[" not in formatted_info
+
+
+def test_setup_logging():
+    import logging
+    from src.main import ColorFormatter, setup_logging
+
+    setup_logging("DEBUG")
+    root_logger = logging.getLogger()
+    assert root_logger.level == logging.DEBUG
+    assert len(root_logger.handlers) == 1
+    assert isinstance(root_logger.handlers[0].formatter, ColorFormatter)
+
 
 
 

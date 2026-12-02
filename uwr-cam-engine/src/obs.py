@@ -117,8 +117,10 @@ class ObswsPythonClient:
         self._client: Optional[obs.ReqClient] = None
         self._connected: bool = False
         self._lock = asyncio.Lock()
+        self._request_lock = asyncio.Lock()
         self._canvas_width: int = 1920
         self._canvas_height: int = 1080
+        self._scene_item_id_cache: dict[Tuple[str, str], int] = {}
 
     @property
     def canvas_width(self) -> int:
@@ -159,6 +161,7 @@ class ObswsPythonClient:
             try:
                 self._client, self._canvas_width, self._canvas_height = await asyncio.to_thread(self._sync_connect)
                 self._connected = True
+                self._scene_item_id_cache.clear()
                 logger.info(
                     f"Successfully connected to OBS Studio WebSocket at {self.config.host}:{self.config.port} "
                     f"(Canvas: {self._canvas_width}x{self._canvas_height})"
@@ -192,6 +195,7 @@ class ObswsPythonClient:
     async def disconnect(self) -> None:
         """Disconnect cleanly from OBS Studio."""
         async with self._lock:
+            self._scene_item_id_cache.clear()
             client = self._client
             self._client = None
             self._connected = False
@@ -217,32 +221,41 @@ class ObswsPythonClient:
         if not await self.ensure_connected():
             return []
 
-        assert self._client is not None
-        try:
-            scenes = await asyncio.to_thread(self._sync_get_scenes, self._client)
-            return scenes
-        except Exception as e:
-            logger.error(f"Failed to get OBS scene list: {e}")
-            await self._handle_disconnect()
-            return []
+        async with self._request_lock:
+            if not self.is_connected or self._client is None:
+                return []
+            try:
+                scenes = await asyncio.to_thread(self._sync_get_scenes, self._client)
+                return scenes
+            except Exception as e:
+                logger.error(f"Failed to get OBS scene list: {e}")
+                await self._handle_disconnect()
+                return []
 
-    def _sync_get_current_scene(self, client: obs.ReqClient) -> str:
+    def _sync_get_current_scene(self, client: obs.ReqClient) -> Optional[str]:
         resp = client.get_current_program_scene()
-        return resp.current_program_scene_name
+        if resp is None:
+            return None
+        return getattr(resp, "current_program_scene_name", None)
 
     async def get_current_scene(self) -> Optional[str]:
         """Fetch current active program scene name."""
         if not await self.ensure_connected():
             return None
 
-        assert self._client is not None
-        try:
-            scene_name = await asyncio.to_thread(self._sync_get_current_scene, self._client)
-            return scene_name
-        except Exception as e:
-            logger.error(f"Failed to get current OBS program scene: {e}")
-            await self._handle_disconnect()
-            return None
+        async with self._request_lock:
+            if not self.is_connected or self._client is None:
+                return None
+            try:
+                scene_name = await asyncio.to_thread(self._sync_get_current_scene, self._client)
+                return scene_name
+            except OBSSDKError as e:
+                logger.error(f"OBS SDK error getting current scene: {e}")
+                await self._handle_disconnect()
+                return None
+            except Exception as e:
+                logger.warning(f"Failed to get current OBS program scene: {e}")
+                return None
 
     def _sync_set_scene(self, client: obs.ReqClient, scene_name: str) -> None:
         client.set_current_program_scene(scene_name)
@@ -253,18 +266,20 @@ class ObswsPythonClient:
             logger.warning(f"Cannot switch to scene '{scene_name}': not connected to OBS")
             return False
 
-        assert self._client is not None
-        try:
-            await asyncio.to_thread(self._sync_set_scene, self._client, scene_name)
-            logger.debug(f"OBS Program scene switched to: '{scene_name}'")
-            return True
-        except OBSSDKRequestError as e:
-            logger.error(f"OBS rejected scene switch to '{scene_name}': {e}")
-            return False
-        except Exception as e:
-            logger.error(f"Exception switching OBS scene to '{scene_name}': {e}")
-            await self._handle_disconnect()
-            return False
+        async with self._request_lock:
+            if not self.is_connected or self._client is None:
+                return False
+            try:
+                await asyncio.to_thread(self._sync_set_scene, self._client, scene_name)
+                logger.debug(f"OBS Program scene switched to: '{scene_name}'")
+                return True
+            except OBSSDKRequestError as e:
+                logger.error(f"OBS rejected scene switch to '{scene_name}': {e}")
+                return False
+            except Exception as e:
+                logger.error(f"Exception switching OBS scene to '{scene_name}': {e}")
+                await self._handle_disconnect()
+                return False
 
     async def verify_scenes(self, required_scenes: List[str]) -> Tuple[bool, List[str]]:
         """Verify that all required scenes exist in OBS Studio."""
@@ -286,6 +301,7 @@ class ObswsPythonClient:
         """Mark as disconnected on network or RPC errors."""
         async with self._lock:
             self._connected = False
+            self._scene_item_id_cache.clear()
             client = self._client
             self._client = None
             if client is not None:
@@ -338,14 +354,16 @@ class ObswsPythonClient:
         if not await self.ensure_connected():
             return False
 
-        assert self._client is not None
-        try:
-            return await asyncio.to_thread(
-                self._sync_ensure_text_overlay, self._client, source_name, scene_name
-            )
-        except Exception as e:
-            logger.error(f"Failed to ensure text overlay source '{source_name}': {e}")
-            return False
+        async with self._request_lock:
+            if not self.is_connected or self._client is None:
+                return False
+            try:
+                return await asyncio.to_thread(
+                    self._sync_ensure_text_overlay, self._client, source_name, scene_name
+                )
+            except Exception as e:
+                logger.error(f"Failed to ensure text overlay source '{source_name}': {e}")
+                return False
 
     def _sync_update_text_overlay(
         self,
@@ -368,18 +386,20 @@ class ObswsPythonClient:
         if not await self.ensure_connected():
             return False
 
-        assert self._client is not None
-        try:
-            return await asyncio.to_thread(
-                self._sync_update_text_overlay,
-                self._client,
-                source_name,
-                text,
-                font_settings,
-            )
-        except Exception as e:
-            logger.debug(f"Failed to update text overlay '{source_name}': {e}")
-            return False
+        async with self._request_lock:
+            if not self.is_connected or self._client is None:
+                return False
+            try:
+                return await asyncio.to_thread(
+                    self._sync_update_text_overlay,
+                    self._client,
+                    source_name,
+                    text,
+                    font_settings,
+                )
+            except Exception as e:
+                logger.debug(f"Failed to update text overlay '{source_name}': {e}")
+                return False
 
     def _sync_ensure_marker_source(
         self, client: obs.ReqClient, source_name: str, scene_name: str, image_path: str
@@ -420,18 +440,31 @@ class ObswsPythonClient:
         if not await self.ensure_connected():
             return False
 
-        assert self._client is not None
-        try:
-            return await asyncio.to_thread(
-                self._sync_ensure_marker_source,
-                self._client,
-                source_name,
-                scene_name,
-                image_path,
-            )
-        except Exception as e:
-            logger.error(f"Failed to ensure marker source '{source_name}': {e}")
-            return False
+        async with self._request_lock:
+            if not self.is_connected or self._client is None:
+                return False
+            try:
+                return await asyncio.to_thread(
+                    self._sync_ensure_marker_source,
+                    self._client,
+                    source_name,
+                    scene_name,
+                    image_path,
+                )
+            except Exception as e:
+                logger.error(f"Failed to ensure marker source '{source_name}': {e}")
+                return False
+
+    def _sync_get_scene_item_id(
+        self, client: obs.ReqClient, scene_name: str, source_name: str
+    ) -> int:
+        key = (scene_name, source_name)
+        if key in self._scene_item_id_cache:
+            return self._scene_item_id_cache[key]
+        item_resp = client.get_scene_item_id(scene_name=scene_name, source_name=source_name)
+        item_id = int(item_resp.scene_item_id)
+        self._scene_item_id_cache[key] = item_id
+        return item_id
 
     def _sync_update_marker_transform(
         self,
@@ -442,8 +475,12 @@ class ObswsPythonClient:
         frame_w: int,
         frame_h: int,
     ) -> bool:
-        item_resp = client.get_scene_item_id(scene_name=scene_name, source_name=source_name)
-        item_id = item_resp.scene_item_id
+        try:
+            item_id = self._sync_get_scene_item_id(client, scene_name, source_name)
+        except Exception as e:
+            self._scene_item_id_cache.pop((scene_name, source_name), None)
+            logger.debug(f"Could not get scene item ID for '{source_name}' in '{scene_name}': {e}")
+            return False
 
         xc, yc, w, h = bbox_xywh
         scale_x = self._canvas_width / max(1, frame_w)
@@ -458,17 +495,21 @@ class ObswsPythonClient:
         scale_item_x = target_w / 256.0
         scale_item_y = target_h / 256.0
 
-        client.set_scene_item_transform(
-            scene_name=scene_name,
-            item_id=item_id,
-            transform={
-                "positionX": pos_x,
-                "positionY": pos_y,
-                "scaleX": scale_item_x,
-                "scaleY": scale_item_y,
-                "boundsType": "OBS_BOUNDS_NONE",
-            },
-        )
+        try:
+            client.set_scene_item_transform(
+                scene_name=scene_name,
+                item_id=item_id,
+                transform={
+                    "positionX": pos_x,
+                    "positionY": pos_y,
+                    "scaleX": scale_item_x,
+                    "scaleY": scale_item_y,
+                    "boundsType": "OBS_BOUNDS_NONE",
+                },
+            )
+        except Exception:
+            self._scene_item_id_cache.pop((scene_name, source_name), None)
+            raise
         return True
 
     async def update_marker_transform(
@@ -483,27 +524,38 @@ class ObswsPythonClient:
         if not await self.ensure_connected():
             return False
 
-        assert self._client is not None
-        try:
-            return await asyncio.to_thread(
-                self._sync_update_marker_transform,
-                self._client,
-                scene_name,
-                source_name,
-                bbox_xywh,
-                frame_w,
-                frame_h,
-            )
-        except Exception as e:
-            logger.debug(f"Failed to update marker transform: {e}")
-            return False
+        async with self._request_lock:
+            if not self.is_connected or self._client is None:
+                return False
+            try:
+                return await asyncio.to_thread(
+                    self._sync_update_marker_transform,
+                    self._client,
+                    scene_name,
+                    source_name,
+                    bbox_xywh,
+                    frame_w,
+                    frame_h,
+                )
+            except Exception as e:
+                logger.debug(f"Failed to update marker transform: {e}")
+                return False
 
     def _sync_set_marker_enabled(
         self, client: obs.ReqClient, scene_name: str, source_name: str, enabled: bool
     ) -> bool:
-        item_resp = client.get_scene_item_id(scene_name=scene_name, source_name=source_name)
-        item_id = item_resp.scene_item_id
-        client.set_scene_item_enabled(scene_name=scene_name, item_id=item_id, enabled=enabled)
+        try:
+            item_id = self._sync_get_scene_item_id(client, scene_name, source_name)
+        except Exception as e:
+            self._scene_item_id_cache.pop((scene_name, source_name), None)
+            logger.debug(f"Could not get scene item ID for '{source_name}' in '{scene_name}': {e}")
+            return False
+
+        try:
+            client.set_scene_item_enabled(scene_name=scene_name, item_id=item_id, enabled=enabled)
+        except Exception:
+            self._scene_item_id_cache.pop((scene_name, source_name), None)
+            raise
         return True
 
     async def set_marker_enabled(
@@ -513,18 +565,20 @@ class ObswsPythonClient:
         if not await self.ensure_connected():
             return False
 
-        assert self._client is not None
-        try:
-            return await asyncio.to_thread(
-                self._sync_set_marker_enabled,
-                self._client,
-                scene_name,
-                source_name,
-                enabled,
-            )
-        except Exception as e:
-            logger.debug(f"Failed to set marker enabled: {e}")
-            return False
+        async with self._request_lock:
+            if not self.is_connected or self._client is None:
+                return False
+            try:
+                return await asyncio.to_thread(
+                    self._sync_set_marker_enabled,
+                    self._client,
+                    scene_name,
+                    source_name,
+                    enabled,
+                )
+            except Exception as e:
+                logger.debug(f"Failed to set marker enabled: {e}")
+                return False
 
 
 def generate_marker_png(

@@ -320,3 +320,94 @@ async def test_set_marker_enabled(obs_config, mocker):
     )
 
 
+@pytest.mark.asyncio
+async def test_get_current_scene_returns_none_safely(obs_config, mocker):
+    mock_req = MagicMock()
+    mock_req.get_current_program_scene.return_value = None
+    mocker.patch("obsws_python.ReqClient", return_value=mock_req)
+
+    client = ObswsPythonClient(obs_config)
+    await client.connect()
+
+    current = await client.get_current_scene()
+    assert current is None
+    # Client should NOT have disconnected due to a None response
+    assert client.is_connected is True
+
+
+@pytest.mark.asyncio
+async def test_get_current_scene_missing_attribute_safely(obs_config, mocker):
+    mock_req = MagicMock()
+    mock_req.get_current_program_scene.return_value = MagicMock(spec=[])
+    mocker.patch("obsws_python.ReqClient", return_value=mock_req)
+
+    client = ObswsPythonClient(obs_config)
+    await client.connect()
+
+    current = await client.get_current_scene()
+    assert current is None
+    assert client.is_connected is True
+
+
+@pytest.mark.asyncio
+async def test_scene_item_id_caching(obs_config, mocker):
+    mock_req = MagicMock()
+    mock_v = MagicMock()
+    mock_v.base_width = 1920
+    mock_v.base_height = 1080
+    mock_req.get_video_settings.return_value = mock_v
+    mock_item_resp = MagicMock()
+    mock_item_resp.scene_item_id = 42
+    mock_req.get_scene_item_id.return_value = mock_item_resp
+    mocker.patch("obsws_python.ReqClient", return_value=mock_req)
+
+    client = ObswsPythonClient(obs_config)
+    await client.connect()
+
+    # First call queries get_scene_item_id
+    await client.update_marker_transform("cam1", "Ball_Marker", (100, 100, 50, 50), 640, 360)
+    assert mock_req.get_scene_item_id.call_count == 1
+
+    # Second call should use cached item ID
+    await client.update_marker_transform("cam1", "Ball_Marker", (110, 110, 50, 50), 640, 360)
+    assert mock_req.get_scene_item_id.call_count == 1
+
+    # Call set_marker_enabled for same item should also use cache
+    await client.set_marker_enabled("cam1", "Ball_Marker", True)
+    assert mock_req.get_scene_item_id.call_count == 1
+
+    # Disconnect clears cache
+    await client.disconnect()
+    await client.connect()
+    await client.set_marker_enabled("cam1", "Ball_Marker", True)
+    assert mock_req.get_scene_item_id.call_count == 2
+
+
+@pytest.mark.asyncio
+async def test_concurrent_request_lock(obs_config, mocker):
+    import asyncio
+
+    mock_req = MagicMock()
+    mock_resp = MagicMock()
+    mock_resp.current_program_scene_name = "cam1"
+    mock_req.get_current_program_scene.return_value = mock_resp
+    mocker.patch("obsws_python.ReqClient", return_value=mock_req)
+
+    client = ObswsPythonClient(obs_config)
+    await client.connect()
+
+    # Launch multiple concurrent requests across different coroutines
+    tasks = [
+        client.get_current_scene(),
+        client.update_text_overlay("CV_Scores_Overlay", "Score 1"),
+        client.get_current_scene(),
+        client.update_text_overlay("CV_Scores_Overlay", "Score 2"),
+    ]
+    results = await asyncio.gather(*tasks)
+    assert results[0] == "cam1"
+    assert results[1] is True
+    assert results[2] == "cam1"
+    assert results[3] is True
+
+
+

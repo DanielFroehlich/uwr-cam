@@ -103,7 +103,7 @@ class CamSimConfig(BaseModel):
     version: str = Field(default="1.0")
     server: ServerConfig = Field(default_factory=ServerConfig)
     defaults: DefaultsConfig = Field(default_factory=DefaultsConfig)
-    cameras: List[CameraConfig] = Field(..., min_length=2, max_length=6)
+    cameras: List[CameraConfig] = Field(..., min_length=1, max_length=6)
 
     @model_validator(mode="after")
     def validate_global_rules(self) -> CamSimConfig:

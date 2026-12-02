@@ -103,17 +103,20 @@ cameras:
 
 
 def test_camera_count_limits():
-    """Verify that minimum 2 and maximum 6 cameras are strictly enforced."""
+    """Verify that minimum 1 and maximum 6 cameras are strictly enforced."""
     raw = {
         "version": "1.0",
-        "cameras": [
-            sample_camera("cam1", "/cam1/low", "/cam1/high")
-        ]
+        "cameras": []
     }
-    # 1 camera should fail
+    # 0 cameras should fail
     with pytest.raises(ValidationError) as exc:
         CamSimConfig.model_validate(raw)
-    assert "at least 2 items" in str(exc.value)
+    assert "at least 1 item" in str(exc.value)
+
+    # 1 camera should succeed
+    raw["cameras"] = [sample_camera("cam1", "/cam1/low", "/cam1/high")]
+    cfg = CamSimConfig.model_validate(raw)
+    assert len(cfg.cameras) == 1
 
     # 7 cameras should fail
     raw["cameras"] = [

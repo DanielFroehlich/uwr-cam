@@ -125,7 +125,7 @@ class OverlayConfig(BaseModel):
         le=10.0,
         description="Interval in seconds between overlay text updates"
     )
-    font_face: str = Field(default="Helvetica", description="Font family name")
+    font_face: str = Field(default="Menlo", description="Font family name")
     font_size: int = Field(default=36, ge=8, le=256, description="Font point size")
     font_style: str = Field(default="Bold", description="Font style (e.g. Regular, Bold)")
     outline: bool = Field(default=True, description="Enable text outline for visibility")

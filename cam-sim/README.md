@@ -140,7 +140,7 @@ If `cam-sim` is running on a secondary laptop on the pool deck:
 
 ## 4. Running Unit Tests
 
-Unit tests validate configuration schema rules (2–6 camera limits, unique IDs, unique paths, even dimensions for H.264) and FFmpeg command generation:
+Unit tests validate configuration schema rules (1–6 camera limits, unique IDs, unique paths, even dimensions for H.264) and FFmpeg command generation:
 
 ```bash
 # Create virtual environment and install dev dependencies

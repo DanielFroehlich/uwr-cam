@@ -9,7 +9,7 @@
 
 `cam-sim` operates as an **RTSP Streaming Server** (listening on port `8554` by default). External clients—such as **OBS Studio**, the **`uwr-cam` detection engine**, or external media players—connect directly to the server to pull video feeds on demand.
 
-Given a set of input MP4 video recordings, `cam-sim` simulates **2 to 6 IP cameras**. For each simulated camera, `cam-sim` decodes a single MP4 file and simultaneously serves **two RTSP endpoints** at different resolutions:
+Given a set of input MP4 video recordings, `cam-sim` simulates **1 to 6 IP cameras**. For each simulated camera, `cam-sim` decodes a single MP4 file and simultaneously serves **two RTSP endpoints** at different resolutions:
 1. **Low-Resolution Feed** (e.g., `rtsp://<server-ip>:8554/cam1/low`): Pulled by `uwr-cam` for real-time computer vision inference (e.g., 640x360 @ 30 fps).
 2. **High-Resolution Feed** (e.g., `rtsp://<server-ip>:8554/cam1/high`): Pulled by **OBS Studio** for high-definition broadcast output (e.g., 1080p or 4K @ 30 fps).
 
@@ -39,7 +39,7 @@ Given a set of input MP4 video recordings, `cam-sim` simulates **2 to 6 IP camer
         |                                                           |
         v                                                           v
 +-------------------------------+                           +-------------------------------+
-|    Camera 1 Pipeline          |                           |    Camera N Pipeline (2..6)   |
+|    Camera 1 Pipeline          |                           |    Camera N Pipeline (optional 2..6)   |
 |                               |                           |                               |
 | Source: cam1_match.mp4        |                           | Source: camN_match.mp4        |
 |               | (Single Decode)                           |               | (Single Decode)
@@ -136,7 +136,7 @@ defaults:
   tune: "zerolatency"
   gop_size: 15                    # 2 keyframes per second at 30fps
 
-# Simulated Cameras (2 to 6 cameras supported)
+# Simulated Cameras (1 to 6 cameras supported)
 cameras:
   - id: "cam1"
     name: "Underwater Goal Left"
@@ -297,7 +297,7 @@ Once running, clients connect using standard RTSP URLs:
 ### 8. Verification & Test Plan
 
 1. **Configuration Validation**:
-   - Verify config parsing, duplicate path detection (e.g. two cameras claiming `/cam1/low`), and parameter boundaries (2 to 6 cameras).
+   - Verify config parsing, duplicate path detection (e.g. two cameras claiming `/cam1/low`), and parameter boundaries (1 to 6 cameras).
 2. **Process Supervision**:
    - Verify MediaMTX starts cleanly and binds to `:8554`.
    - Verify FFmpeg workers launch and publish to their designated RTSP paths.

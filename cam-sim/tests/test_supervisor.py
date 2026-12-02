@@ -109,15 +109,15 @@ def test_supervisor_hot_reload_invalid_yaml(tmp_path, base_config):
 
 
 def test_supervisor_hot_reload_validation_failure(tmp_path, base_config):
-    """If config schema is invalid (e.g., fewer than 2 cameras), hot-reload is rejected."""
+    """If config schema is invalid (e.g., fewer than 1 camera), hot-reload is rejected."""
     cfg_file = tmp_path / "config.yaml"
     cfg_file.write_text(yaml.dump(base_config.model_dump()))
 
     sup = Supervisor(config=base_config, config_path=cfg_file)
 
-    # Write config with only 1 camera (violates min_length=2)
+    # Write config with 0 cameras (violates min_length=1)
     invalid_data = base_config.model_dump()
-    invalid_data["cameras"] = invalid_data["cameras"][:1]
+    invalid_data["cameras"] = []
     time.sleep(0.01)
     cfg_file.write_text(yaml.dump(invalid_data))
 

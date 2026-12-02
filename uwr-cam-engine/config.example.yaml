@@ -48,7 +48,7 @@ overlay:
   enabled: false                   # Enable text overlay on broadcast
   source_name: "CV_Scores_Overlay" # Name of OBS text source
   update_interval_sec: 1.0         # Update frequency in seconds
-  font_face: "Helvetica"
+  font_face: "Menlo"               # Monospace font prevents text jittering (e.g. Menlo, Monaco, Courier New)
   font_size: 36
   font_style: "Bold"
   outline: true

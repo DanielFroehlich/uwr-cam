@@ -77,7 +77,7 @@ def test_valid_config_loading(tmp_path):
     assert cfg.cameras[0].weights.motion == 0.2
     assert cfg.overlay.enabled is False
     assert cfg.overlay.source_name == "CV_Scores_Overlay"
-    assert cfg.overlay.font_face == "Helvetica"
+    assert cfg.overlay.font_face == "Menlo"
 
 
 def test_overlay_config_custom(tmp_path):

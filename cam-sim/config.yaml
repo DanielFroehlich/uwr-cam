@@ -17,24 +17,24 @@ defaults:
   gop_size: 15
 
 cameras:
-  - id: "cam1"
-    name: "Underwater Goal Left"
-    source: "/videos/cam1.mp4"
-    feeds:
-      low_res:
-        enabled: true
-        path: "/cam1/low"
-        width: 640
-        height: 360
-        fps: 30
-        bitrate: "1000k"
-      high_res:
-        enabled: true
-        path: "/cam1/high"
-        width: 1920
-        height: 1080
-        fps: 30
-        bitrate: "6000k"
+  # - id: "cam1"
+  #   name: "Underwater Goal Left"
+  #   source: "/videos/cam1.mp4"
+  #   feeds:
+  #     low_res:
+  #       enabled: true
+  #       path: "/cam1/low"
+  #       width: 640
+  #       height: 360
+  #       fps: 30
+  #       bitrate: "1000k"
+  #     high_res:
+  #       enabled: true
+  #       path: "/cam1/high"
+  #       width: 1920
+  #       height: 1080
+  #       fps: 30
+  #       bitrate: "6000k"
 
   - id: "cam2"
     name: "Underwater Center"

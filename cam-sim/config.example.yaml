@@ -20,7 +20,7 @@ defaults:
   tune: "zerolatency"             # Disable B-frames and lookahead for real-time
   gop_size: 15                    # Keyframe interval (2 keyframes per second at 30 fps for fast client lock-on)
 
-# Simulated Cameras (Between 2 and 6 cameras supported)
+# Simulated Cameras (Between 1 and 6 cameras supported)
 cameras:
   - id: "cam1"
     name: "Underwater Goal Left"
