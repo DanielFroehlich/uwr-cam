@@ -60,5 +60,6 @@ model-training/
 
 # Logs & temp files
 *.log
+*.bak
 tmp/
 .lola/
