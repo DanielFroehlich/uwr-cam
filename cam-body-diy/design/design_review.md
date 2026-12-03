@@ -244,3 +244,31 @@ If the cap base is ≥ 12 mm, tap M16×1.5 directly into it and seal outside wit
 ---
 
 *Calculation scripts used for this review (stack-up, stresses, buoyancy, thermal) were run as scratch files outside the repository; all inputs are stated in the tables above so the numbers can be reproduced.*
+
+---
+
+## 10. Resolution status (rev. B, 2026-12-03)
+
+Rev. B implements fixes 2–7 of §9, using the **Festflansch with a full-face EPDM gasket** (§6.1, §6.2). Fixes 1 (measuring parts), 8 (QA additions) and 9 (packaging mock-up) are out of scope for rev. B. qa_protocol.md received consistency edits only.
+
+| # | Finding | Status | How (see mechanical_design.md / design_decisions.md) |
+|---|---|---|---|
+| F1 | No seal: collar/spacer stack-up | **Resolved** | Festflansch + full-face gasket. One elastomer, one load path, spacer deleted |
+| F2 | Buoyancy −1.6 kg | **Resolved (pending weighing)** | M10 bolts (−1.05 kg), pipe 250 mm nominal, no ballast → **+372 g** (≈ 244 mm for +300 g). Weigh-then-cut rule in §5.3 |
+| F3 | No clamp seat | **Resolved** | 98 mm exposed pipe. A4 clamp at the rearmost position |
+| F4 | PMMA cantilever cracking | **Resolved** | Window fully backed by the flat flange face |
+| F5 | Wrong BOM article numbers, single source | **Resolved** | Corrected (03092361, 02230, 040712). FF gasket: diconfa.de EPDM/SBR DN125 PN10, 250 × 146 × 3. MCM noted as single source for the PVC parts |
+| F6 | Tab too long / notch wrong / horizon claim | **Resolved (tab removed)** | Follow-up review: the tab carried no load, because roll is held by friction from the axial foam preload (≈ 2.5–6 N·m vs < 0.15 N·m). The notch filed next to the sealing face was a leak risk. **Tab and notch deleted.** Paint witness mark for orientation; horizon levelled at the ball joint |
+| F7 | Gland locknut thread, PA66 | **Resolved (pending cap measurement)** | Tapped M16×1.5 cap base (≥ 8 mm), no locknut. **Nylon gland with 4–8 mm clamping range kept** (revised): the clamping-range fit matters more than the body material. An A4 gland at its 6.0 mm limit with a heat-shrink build-up would add a leak path. Creep is handled by a pre-deployment dome-nut check and yearly replacement. Long-thread fallback |
+| F8 | Articulation moment underestimated | **Partly open** | Recomputed: 1.1 N·m housing ball (nose-heavy, CoG/CoB stated), 1.0–1.6 N·m base ball. **Ball clamp holding torque still to be measured** |
+| F9 | IPA on PMMA | Resolved in build guide and QA cleaning text | Remaining QA rework (fix 8) out of scope |
+| F10 | No re-close leak check | **Open** (fix 8, out of scope) | — |
+| F11 | Deflection calc error | **Resolved** | Recomputed in §3.3 |
+| F12 | Torque derivation moot | **Resolved** | New seating-based derivation, 8 N·m |
+| F13 | SDR label / pipe substitution risk | **Resolved** | SDR 26 stated, substitution warning in BOM and params |
+| F14 | Thermal margin thin | Documented | IR disabled. Stage 3 burn-in verifies |
+| F15 | SCAD/SVG geometry errors | **Resolved** | Shared `housing_params.scad` with asserts, cradle rebuilt, geometry views rendered from SCAD, 4 hand-drawn SVGs retired |
+| F16 | IR flare | **Resolved** | Foam ring on cradle lip + IR disabled |
+| F17 | *(new, follow-up review)* Pipe bore tolerance vs cradle fit: wall 5.4 is a minimum (+0.8), OD +0.4 → bore 127.6–129.6. The rigid Ø128.2 sleeve could bind or not fit | **Resolved** | Sleeve Ø126.6 (bore_min − 1.0) + 3 integrated flexible centering leaves (flex 0.5–1.5 mm) + 3 mm foam ring (±1 mm axial tolerance). Asserts in `camera_cradle.scad`. ⚠ Measure the bore |
+
+**Open measurements before cutting** (all ⚠ in `housing_params.scad`): pipe bore (127.6–129.6, enter the smallest as `pipe_id_min`); Festflansch web bore (≥ 127.1), hub OD and mass; Klebekappe socket depth, gap and base thickness (≥ 8); camera envelope and mass.

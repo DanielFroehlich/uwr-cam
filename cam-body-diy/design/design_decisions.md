@@ -1,175 +1,130 @@
-# Engineering Design Decisions Record: DIY Underwater Camera Housing
+# Engineering Design Decisions Record: DIY Underwater Camera Housing (rev. B)
 
-This document records the concrete engineering design choices made during the mechanical design phase for the DIY underwater camera housing, building upon the baseline analysis established in [`requirements_decision.md`](../requirements/requirements_decision.md).
-
----
-
-## 1. Structural Architecture: Single Front-Access vs. Alternatives
-
-### 1.1 Structural Concept Evaluation
-* **Evaluated Concepts:**
-  1. *Dual-Opening Cylinder (Front Port + Rear Threaded/Flanged Cap):* Provides straight-through access, but doubles the sealing perimeters and failure modes under hydrostatic pressure (≥ 0.55 bar). In metric PVC-U standards ($d_a = 140\text{ mm}$), threaded caps do not exist, and dual flanges would add over 1.8 kg of unnecessary dry weight, drastically compromising buoyancy.
-  2. *Rear-Access with Bonded/Glued Front Window:* Front window permanently glued to the pipe, camera inserted from the rear. Requires either a second massive flange at the rear or custom-machined closures. Moreover, any damage or scratch to the front acrylic window ruins the entire main pipe assembly.
-  3. *Single Front-Access Flanged Architecture (Selected):* Front window doubles as the sole re-openable service opening. The rear is permanently sealed with a solvent-welded end cap.
-* **Justification for Front-Access Architecture:**
-  - **Single Point of Maintenance:** Only one high-pressure dynamic seal (the front flange gasket). Eliminates 50% of potential leak paths.
-  - **Component Replacement:** Front cast PMMA window and EPDM flange gasket are fully independent wear parts; they can be inspected, unbolted, and swapped in minutes without damaging the structural pipe.
-  - **100% Off-The-Shelf Availability:** Achieved entirely with standard DIN/metric industrial piping parts without bespoke machining.
+This record logs the mechanical design decisions. It builds on [`requirements_decision.md`](../requirements/requirements_decision.md). **Rev. B** replaces the rev. A front closure, fasteners, pipe length, gland and cradle decisions, following [`design_review.md`](design_review.md) fixes 2–7. Each section marks what changed.
 
 ---
 
-## 2. Selection & Rationale for Metric Standards & Catalog Parts
-
-### 2.1 Metric Pressure Pipe Sizing ($d_a = 140\text{ mm}$)
-* **Outer Diameter:** Metric PVC-U pressure pipe according to DIN EN ISO 1452 with $d_a = 140\text{ mm}$ (PN10, SDR 21, wall thickness $s = 5.4\text{ mm}$).
-* **Inner Diameter ($d_i$):** $140\text{ mm} - 2 \times 5.4\text{ mm} = 129.2\text{ mm}$.
-* **Clearance Rationale:**
-  - The Dahua IPC-HDW5842TM-ASE-S3 turret assembly has an outer envelope of $\Phi 121.9\text{ mm}$.
-  - The radial clearance is $\frac{129.2 - 121.9}{2} \approx 3.65\text{ mm}$.
-  - This radial gap provides the exact space needed for a thin-walled (2.5–3.0 mm) 3D-printed alignment cradle that slides smoothly into the pipe without binding or jamming while providing mechanical centering and shock cushioning.
-
-### 2.2 Flange Assembly: PVC-U Bundbuchse & Losflansch DN 125
-* **Front Pipe Collar:** PVC-U Bundbuchse (stub flange / flanged collar), $d_a = 140\text{ mm}$ (MCM Systeme Art. 0110908). Solvent-welded onto the front cut edge of the 140 mm pipe.
-* **Backing Ring:** Loose backing flange (Losflansch) PVC-U DN 125, PN10 bolt circle (MCM Systeme Art. 0110928).
-  - Pitch Circle Diameter (PCD): $\Phi 210\text{ mm}$ with 8× bolt holes for M16 hardware.
-  - Inner clearance: $\Phi 140\text{ mm}$, fitting perfectly over the pipe body and bearing directly against the shoulder of the Bundbuchse.
-* **Front Viewport:** $\Phi 250\text{ mm}$ OD flat disc cut from **8 mm cast PMMA (acrylic)**.
-  - Outer diameter matches the Losflansch DN 125 outer diameter ($\Phi 250\text{ mm}$) exactly ($1:1$).
-  - With PCD $\Phi 210\text{ mm}$ and 8× $\Phi 18\text{ mm}$ holes, the solid edge web margin is a robust **$11.0\text{ mm}$**, completely eliminating edge breakout and notch-crazing risks.
-  - Clamped from the front using DIN 125A (ISO 7089) medium washers ($\Phi 30\text{ mm}$) and front EPDM buffer pads ($1.5\text{ mm}$), ensuring 100% flat bearing contact on the acrylic face with a safe **$5.0\text{ mm}$** outer edge margin.
-  - **Planar Axial Backing Stack:** A 3D-printed $17.0\text{ mm}$ rigid spacer ring ([`flange_spacer_ring.scad`](flange_spacer_ring.scad)) bridges the axial collar step between the Losflansch and the rear face of the PMMA disc, cushioned by 8× rear EPDM buffer washers ($3.0\text{ mm}$). The rear buffer washers are flat-trimmed on their inner edge into a "D-profile" (flat chord along $R \approx 96.5\text{ mm}$) to eliminate radial overlap with the $\Phi 192\text{ mm}$ primary IBC gasket, providing continuous solid planar support across the entire bolt circle and ensuring pure axial compression with zero bending forces.
-  - Clamped against the Bundbuchse collar via the primary EPDM gasket (OD $192\text{ mm}$), while the Losflansch DN 125 serves as the rear backing ring behind the Bundbuchse collar and spacer ring.
-
-### 2.3 Rear Closure: PVC-Klebekappe 140 mm
-* **End Cap:** Standard industrial PVC-U Klebekappe (cap socket) $d_a = 140\text{ mm}$ (PN10/16, MCM Systeme Art. 0110923).
-* **Solvent Welding:** Permanently bonded to the rear of the pipe using Tangit PVC-U cement.
-* **Hydrostatic Integrity:** Solvent welding fuses the cap and pipe into a monolithic polymer matrix, rated up to 10–16 bar, eliminating any risk of leakage or seal degradation over multi-year deployments.
+## 1. Structural architecture: single front opening (unchanged)
+- **Concepts evaluated:** a dual-opening cylinder, a rear-access tube with a glued window, and a single front opening with a glued rear cap.
+- **Selected: single front opening.** The window doubles as the only re-openable service opening. The rear is a solvent-welded cap with one cable gland. That gives the minimum number of sealed openings (requirements.md, *Mechanical & Functional*): one bolted face seal and one gland.
+- The review confirmed this architecture as correct. Rev. B changes *how* the front is closed, not the architecture.
 
 ---
 
-## 3. Sealing Mechanisms & Fasteners
+## 2. Catalogue parts (metric DIN, EU suppliers)
 
-### 3.1 Front Face Seal: Flanschdichtung DN 125 EPDM
-* **Gasket Type:** Standard full-face or ring flat flange gasket DN 125 (DIN EN 1514-1), inner diameter $d_i = 140\text{ mm}$, thickness $3\text{ mm}$.
-* **Material:** EPDM (Ethylene Propylene Diene Monomer).
-  - *Chlorine Resistance:* Outstanding resistance to chlorinated pool water, UV radiation, and ozone. Far superior to Nitrile (NBR), which hardens and micro-cracks over prolonged chlorine and chloramine contact.
-  - *Hardness:* Shore A 65–70, providing optimal compliance under moderate bolt torques without excessive extrusion or creep.
-* **Clamping:**
-  - 8× M16 $\times$ 80 mm V4A (AISI 316 / 1.4401) stainless steel hexagonal bolts, with 16× DIN 125A V4A medium washers, 16× EPDM buffer washers (8× front $1.5\text{ mm}$, 8× rear $3.0\text{ mm}$), and 8× DIN 985 V4A nylon locknuts.
-  - The 8-bolt pattern delivers uniform circumferential pressure, preventing PMMA cracking from localized stress concentrations while ensuring airtight compression across the 3 mm EPDM gasket.
+### 2.1 Pipe d140, PN10, wall 5.4 mm (label corrected)
+- MCM Systeme **03092361**: d140, wall 5.4, ID **129.2**. 140/5.4 = **SDR 26**. Rev. A wrongly called it "SDR 21".
+- **Constraint:** the 5.4 mm wall is a *minimum* (+0.8 tolerance, OD 0/+0.4), so the real bore is 127.6–129.6 mm. The Ø126.6 cradle with flexible centering leaves covers that whole band (§7). A generic EN 1452 PN10 (SDR 21) d140 pipe has a 6.7 mm minimum wall and a bore of ≈ 125–126.6 mm, and the cradle won't fit.
+- **Sourcing:** pvc-welt.de stocks no d140 parts. MCM Systeme is the single EU source for the pipe, flange and cap.
 
-### 3.2 Flange Tightening Torque Derivation & Mechanics ($12\text{–}15\text{ N}\cdot\text{m}$)
-The tightening torque specification of **$12\text{–}15\text{ N}\cdot\text{m}$** is derived from first principles to satisfy two opposing physical constraints: establishing adequate gasket seating stress (lower bound) while preventing catastrophic brittle cracking or crazing of the cast acrylic window (upper bound).
+### 2.2 Front closure: Festflansch + full-face EPDM gasket *(rev. B, replaces the Bundbuchse/Losflansch/spacer ring)*
+- **Problem with rev. A.**
+  - A stub flange (Bundbuchse, 14 mm collar, Ø188) with a loose backing flange is designed to clamp against a *second stub*, not a flat plate. The bolts at PCD 210 sit outside the collar, so the window had to be propped up by a 17 mm printed spacer ring and 8 trimmed rubber "D-washers".
+  - With the real collar height (14 mm, not 18) the window rested on the spacer, 3 mm clear of the gasket, which means no seal.
+  - Any spacer error bends the PMMA over the collar edge at about 60 MPa, which cracks it.
+- **Decision.** Use a **PVC-U Festflansch mit Klebemuffe d140/DN125**, MCM **02230** (Cepex 05 25 140), €30.95. It's solvent-welded to the pipe and has a flat, grooved Ø250 face, 28 mm thick, with 8×Ø18 holes on PCD 210, which matches the window 1:1.
+- **Gasket.** EN 1514-1 **Form FF (full-face)** DN125 PN10, **EPDM/SBR**, 3 mm, **Ø250/Ø146** with 8×Ø18 holes on PCD 210, from diconfa.de (bom.md item 5). One gasket covers both the seal and the bolt circle. MCM and pvc-welt only sell harder EVA ring gaskets. The EPDM/SBR blend is acceptable for pool water; pure EPDM can be custom-cut if wanted (bom.md).
+- **Result.**
+  - The window is supported over its full face.
+  - One elastomer in one load path, so torque controls compression again.
+  - **10 parts deleted:** the Bundbuchse, the Losflansch, the 377 g printed spacer ring and 8 hand-trimmed D-washers.
+  - The "slide the Losflansch on before gluing" trap disappears.
+  - The flange mass (≤ 1.7 kg solid estimate) is about equal to the three parts it replaces.
+- **To verify on delivery:** the web bore in front of the pipe stop (must be ≥ 127.1 mm = cradle OD + 0.5, for front insertion of the cradle), the hub OD and the mass.
 
-#### 1. Lower Bound: Gasket Sealing Stress Requirement
-* For an elastomeric flat ring gasket (EPDM, Shore A 65) sealing against smooth machined thermoplastic and cast PMMA surfaces:
-  - According to German plastics piping guidelines (**DVS 2210-1** and DIN EN 1591-1), the minimum recommended gasket seating stress ($\sigma_{seat}$) to guarantee a hermetic seal against liquid head is **$2.5\text{–}3.5\text{ MPa}$** ($2.5\text{–}3.5\text{ N/mm}^2$).
-  - At $5.25\text{ m}$ pool depth, the external hydrostatic water pressure is $P = 0.55\text{ bar} = 0.055\text{ MPa}$. A compressive gasket stress of $\approx 2.85\text{ MPa}$ provides a hydrostatic safety factor of **$> 50\times$**.
-
-#### 2. Contact Surface Area & Required Clamping Force
-* The primary DN 125 EPDM gasket is compressed between the Bundbuchse 140 mm collar face and the PMMA disc:
-  - Inner Diameter ($d_i$): $140\text{ mm}$
-  - Outer Collar Sealing Diameter ($d_o$): $188\text{ mm}$
-  - Gasket Sealing Area ($A_{gasket}$):
-    $$A_{gasket} = \frac{\pi}{4} \left(d_o^2 - d_i^2\right) = \frac{\pi}{4} \left(188^2 - 140^2\right) \approx 12,365\text{ mm}^2$$
-* Total clamping force required across the gasket:
-  $$F_{total} = A_{gasket} \times \sigma_{seat} \approx 12,365\text{ mm}^2 \times 2.85\text{ N/mm}^2 \approx \mathbf{35,240\text{ N}} \quad (\approx 35.2\text{ kN})$$
-* Preload required per bolt (distributed across 8× M16 fasteners):
-  $$F_{bolt} = \frac{F_{total}}{8} = \frac{35,240\text{ N}}{8} \approx \mathbf{4,405\text{ N}} \quad (\approx 4.4\text{ kN per bolt})$$
-
-#### 3. Bolt Torque Equation ($T = K \cdot D \cdot F_{bolt}$)
-* The mechanical torque formula for threaded fasteners is:
-  $$T = K \cdot D \cdot F_{bolt}$$
-  where:
-  - $D = 0.016\text{ m}$ (nominal diameter of M16 bolt).
-  - $F_{bolt} \approx 4,400\text{ N}$ (axial preload per bolt).
-  - $K$ is the dimensionless **nut factor** (friction coefficient combining thread friction and bearing face friction). For clean, as-received V4A (AISI 316) stainless steel threads with a DIN 985 nylon-insert locknut and DIN 125A medium washers, standard engineering empirical values range between **$K = 0.18$ and $0.20$**.
-* Calculating the required torque:
-  - At $K = 0.18$: $T = 0.18 \times 0.016\text{ m} \times 4,400\text{ N} \approx \mathbf{12.7\text{ N}\cdot\text{m}}$
-  - At $K = 0.20$: $T = 0.20 \times 0.016\text{ m} \times 4,400\text{ N} \approx \mathbf{14.1\text{ N}\cdot\text{m}}$
-* This establishes the operational torque window of **$12\text{–}15\text{ N}\cdot\text{m}$** (nominally $14\text{ N}\cdot\text{m}$).
-
-#### 4. Upper Bound: Acrylic (PMMA) Stress & Extrusion Limits
-* **Avoidance of PMMA Crazing:** Cast acrylic (Plexiglas GS) is notch-sensitive and prone to stress crazing under sustained localized tension exceeding $\approx 10\text{–}15\text{ MPa}$.
-  - Using DIN 125A washers ($\Phi 30\text{ mm}$ OD, ID $\Phi 17\text{ mm}$, contact area $A_{washer} \approx 480\text{ mm}^2$) cushioned by $1.5\text{ mm}$ EPDM buffer washers, the compressive bearing stress directly under the washer is:
-    $$\sigma_{washer} = \frac{4,400\text{ N}}{480\text{ mm}^2} \approx 9.2\text{ MPa}$$
-    Because this stress is purely compressive and cushioned uniformly by the EPDM buffer pad, it is well below the compressive yield limit of cast PMMA ($70\text{–}100\text{ MPa}$), ensuring safe, crack-free clamping without acrylic crazing.
-  - In contrast, applying standard steel flange torques ($> 150\text{ N}\cdot\text{m}$) or typical PVC-to-PVC industrial torques ($25\text{–}35\text{ N}\cdot\text{m}$) would generate localized peak stresses $> 25\text{ MPa}$, causing immediate or time-delayed radial micro-cracks radiating from the bolt holes.
-* **Avoidance of Elastomer Extrusion:** Torquing past $20\text{ N}\cdot\text{m}$ on a 3 mm unreinforced EPDM sheet causes viscoelastic lateral extrusion ("squishing"), reducing effective gasket thickness and causing rapid torque relaxation over time.
-
-### 3.3 Cable Penetration: M16 IP68 Cable Gland
-* **Gland Selection:** Industrial polyamide (Nylon PA66) cable gland M16 × 1.5, rated IP68 up to 5 bar (50 m hydrostatic head).
-* **Material Rationale:** Polyamide 66 provides total chemical immunity to chlorinated pool water, eliminates galvanic corrosion risk, and is lightweight and cost-effective (~€1.80 vs €12.50 for brass). Because the external strain relief mechanism isolates the gland from axial mechanical tension, the gland only needs to sustain hydrostatic compression on the EPDM insert.
-* **Sealing Insert:** Integrated chloroprene / NBR or EPDM compression ring clamping directly onto the $\Phi 6.2\text{ mm}$ S/FTP cable jacket.
-* **Thread Sealing:** Mounted through an 16.5 mm hole drilled in the center of the rear Klebekappe, sealed against the cap face using a captive EPDM O-ring and tightened securely with a nylon locknut from the interior.
+### 2.3 Rear closure: Klebekappe d140 (article number corrected)
+- MCM **040712** (PN16, €29.96). Rev. A cited a wrong number (0110923) and price. It's permanently solvent-welded with Tangit.
+- The base must measure **≥ 8 mm** for the tapped gland (§3.3).
 
 ---
 
-## 4. Mechanical Strain Relief & Buoyancy Torque Stabilization
+## 3. Sealing & fasteners
 
-### 4.1 External Strain Relief Design (Zero Penetrations in Pressure Vessel)
-* **Risk:** Swimmer collisions, kicking feet, or accidental line snagging can impart strong axial pulls (up to 150–200 N) directly on the network cable. If transmitted to the cable gland, this can pull the cable jacket through the seal or stress internal wire terminations.
-* **Anchor Mechanism (External Non-Penetrating Architecture):**
-  - **Zero Pressure Boundary Holes:** To strictly comply with the mandate to minimize sealed openings, **NO holes are drilled into the rear cap** for strain relief. The single M16 cable gland remains the sole penetration in the entire housing.
-  - **Integration with Housing Pipe Clamp:** The cable exits the rear gland and loops forward along the outside of the PVC pipe to the existing $\Phi 140\text{ mm}$ pipe mounting clamp.
-  - **Fastening:** The cable is secured tightly to the mounting bracket ear / clamp body using 2× heavy-duty UV- and chlorine-resistant polyamide 12 / stainless steel cable ties (or an external P-clip bolted directly to the clamp bracket).
-  - **Stress Relief Arc:** A gentle $60\text{–}80\text{ mm}$ service loop between the cable gland and the mounting clamp ensures that any tensile pulling force (from swimmer kicks, ball strikes, or cable snags) is absorbed directly by the rigid pipe clamp and suction mount, isolating the IP68 cable gland seal from all mechanical tension.
+### 3.1 Face seal: full-face EPDM *(rev. B)*
+- **EPDM** for chlorine, ozone and UV resistance, Shore A 60–70. Not NBR (hardens in chloramine) and not EVA (85–90 Shore A, needs higher seating stress than PMMA tolerates).
+- External pressure pushes the window onto the gasket, so the joint is self-energising. Soft elastomers need essentially no seating stress (ASME y ≈ 0, m = 0.5).
 
-### 4.2 Wall Mount & Buoyancy Torque Counteraction
-* **Suction Lifter Base:** Heavy-duty dual-pad aluminum/metal suction lifter (each pad $\Phi 115\text{–}120\text{ mm}$ with EPDM/nitrile rubber pads and quick-release toggle levers). Sinking dry weight (~850 g) provides immediate ballast and reliable underwater adherence to smooth pool tiles.
-* **Articulation Joint:** 1-inch (25 mm) scuba ball joint system:
-  - Base ball mounted to the center of the suction lifter handle via an M8 V4A countersunk / socket bolt.
-  - Double-ball clamp arm (CNC aluminum, marine grade) with stainless steel spring and oversized T-handle knob.
-  - Housing-side ball attached to a pipe bracket positioned near the longitudinal Center of Gravity (CoG) and Center of Buoyancy (CoB) of the housing (~80–90 mm from the front flange).
-* **Holding Friction:** Standard 25 mm diving ball heads feature grooved rubber EPDM O-rings around each ball. Under submerged conditions (where bare metal-to-metal friction drops by ~40%), the compressed EPDM O-ring provides high static friction (> 3.5 N·m holding torque), easily holding set pointing against the ~0.25 N·m buoyant pitch moment and dynamic swimming turbulence.
+### 3.2 Fasteners and torque: 8× M10 A4 at 8 N·m *(rev. B, replaces 8× M16×80 at 14 N·m)*
+- **Why not M16.**
+  - The flange's Ø18 holes suggested M16, but at the needed preload an M16 runs at only about 28 MPa, about 15× oversized.
+  - The 8 M16×80 sets also weighed about **1.69 kg**. Rev. A's buoyancy table counted them as 820 g, one reason it showed +455 g instead of the real −1.6 kg.
+- **Decision.** Use **M10×60 A4-70 DIN 933 + DIN 9021 A4 10.5×30×2.5 washers both sides + DIN 985 A4 locknut**, plus an EPDM pad 10.5×30×1.5 under each front washer. A set weighs about 80 g, **saving about 1.05 kg** of sinking mass.
+- **Torque derivation.** The target gasket stress is ≈ 1 MPa on the 30,300 mm² net area, which is about 30 kN in total or 3.8–4 kN per bolt. With T = K·d·F and K = 0.20, d = 0.010 m, that gives **8 N·m** (range 6–10). The checks:
+  - The bolt runs at 69 MPa, far below 450 MPa.
+  - The PMMA bearing under the washers is 6.4 MPa, below the ~10 MPa crazing guideline.
+  - The gasket compresses about 17 %.
+- **Assembly:** crosswise in 3 passes (hand-tight, 4 N·m, 8 N·m). **Never apply PVC-flange catalogue torques (Cepex 35 N·m) to the PMMA window.**
+- **No centering sleeves:** M10 sits in the Ø18 holes with clearance, but a Ø30 washer covers the hole at any offset.
 
----
-
-## 5. Thermal Dissipation & Condensation Strategy
-
-### 5.1 Thermal Sizing (PoE 7–12 W Heat Load)
-* **Heat Dissipation:**
-  - Dahua camera operates at 7–12 W continuous power dissipation.
-  - Internal volume is ~2.3 liters of enclosed air.
-  - The PVC-U pipe wall ($5.4\text{ mm}$, thermal conductivity $k \approx 0.16\text{ W/(m}\cdot\text{K)}$) and the 8 mm PMMA front face ($k \approx 0.19\text{ W/(m}\cdot\text{K)}$) are surrounded by 26–28 °C water with continuous external convective heat transfer.
-  - Estimated external surface area is $A \approx 0.14\text{ m}^2$.
-  - Thermal resistance through walls and boundary layers results in an internal air temperature rise of only $\Delta T \approx 10\text{–}15\text{ K}$ above water temperature.
-  - Internal steady-state temperature reaches approximately **38–43 °C**, well below the camera's maximum operating threshold of **+60 °C**.
-
-### 5.2 Condensation (Fogging) Prevention
-* **Mechanism:** The front PMMA window is in direct contact with 26–28 °C water, while internal air warms to ~40 °C. If ambient air sealed inside has relative humidity $> 55\%$, moisture will condense on the colder inside face of the optical window.
-* **Engineered Solution:**
-  - A dedicated lower compartment inside the 3D-printed retention cradle holds **20 g of rechargeable indicating silica gel desiccant** (in a breathable Tyvek/mesh pouch).
-  - The cradle provides unobstructed internal air circulation between the camera body and the desiccant pouch while keeping the desiccant physically isolated from the optical path.
-  - Sealing the housing in dry indoor air (< 40% RH) ensures internal relative humidity stays $< 15\%$, guaranteeing zero condensation throughout continuous > 12 h deployments.
+### 3.3 Cable penetration: nylon gland in a tapped cap *(rev. B)*
+- **Problems with rev. A.** A 10–12 mm gland thread through a 10 mm cap base plus a sealing washer leaves no thread for the internal locknut. The PA66 gland's 5–10 mm clamping range also had the 6.2 mm cable near its lower limit.
+- **Decision.**
+  - Drill Ø14.5 and **hand-tap M16×1.5 into the cap base**. The gland screws in from outside, with its O-ring sealing on the flat outer face. There's **no locknut**.
+  - Gland: **polyamide (PA), M16×1.5, IP68, clamping range 4–8 mm**, so the Ø6.2 cable sits mid-range and the insert seals directly on the jacket. Example: Schneider Electric ISM71502 (Reichelt, €1.20). Buy spares and replace yearly.
+- **Why nylon after all.** The review first preferred A4 stainless, following requirements_decision.md §5.1. On reflection, the **clamping-range fit matters more than the body material**:
+  - The only A4 M16 glands available at EU retail clamp Ø6.0–10.5, which puts the 6.2 mm cable at the limit.
+  - Building the cable up with adhesive heat-shrink would create a second leak path along the sleeve/jacket bond. LSZH jackets bond poorly to hot-melt.
+  - The sealing is done by the elastomer insert, not the nylon body.
+  - At 0.55 bar (IP68 nylon glands are rated 5–10 bar) and 12 h sessions with rinsing, nylon's creep and ~0.5–1 % water swelling don't matter.
+  - Creep is handled by checking the dome nut before each deployment (QA checklist) and replacing the gland yearly.
+  - A TPE/CR insert is preferred over NBR in chlorinated water, where specified.
+- **Fallback.** If the measured cap base is < 8 mm, use a long-thread (≥ 15 mm) PA gland with a PA locknut inside.
+- **Rejected:** brass (dezincification in chlorinated water); A4 with a heat-shrink build-up (extra leak path); any gland where 6.2 mm sits at the edge of its clamping range.
 
 ---
 
-## 6. Wiring & In-Housing Cable Termination
+## 4. Strain relief, mounting & moments
 
-### 6.1 Cable Routing & Service Loop
-* **Direct Cable Feed:** S/FTP PIMF Category 6/7 cable enters through the rear M16 polyamide (Nylon PA66) gland.
-* **Internal RJ45 Termination:** The outer cable sheath is stripped inside the housing, and a standard toolless or crimped RJ45 male connector is attached.
-* **Pigtail Connection:** Connects to the female RJ45 receptacle on the Dahua factory pigtail.
-* **Headroom:** The remaining 12V DC auxiliary and alarm leads on the Dahua pigtail are safely heat-shrunk and stowed neatly in the rear cavity of the cradle. A generous 10–12 cm service loop allows sliding the camera forward out of the housing during maintenance without stressing the cable.
+### 4.1 External strain relief (no extra hull holes)
+- The cable runs forward from the gland in a 60–80 mm slack loop to the pipe clamp. It's fixed with a **rubber-lined A4 P-clip on the clamp ear bolt** *(rev. B)*; cable ties alone slip on a round jacket at roughly 50–100 N.
+- Pulls up to the 200 N design case go clamp → arm → suction base and bypass the gland.
+
+### 4.2 Pipe clamp position & articulation moments *(rev. B)*
+- **Rev. A had no clamp seat:** only 8 mm of pipe was exposed between two 76 mm sockets. Rev. B's 250 mm pipe exposes **98 mm**.
+- **Clamp:** **A4 only**, rubber-lined Ø140 with an M8/M10 nut. Galvanised steel corrodes quickly in pool water.
+- **Position.**
+  - The housing is nose-heavy because the flange, bolts, window and camera are at the front: CoG −72 mm, CoB −109 mm from the window face.
+  - The resulting lift acts behind the cap, so no clamp position gives zero moment. The clamp therefore sits at the **rearmost** point of the exposed pipe (centre 5 mm ahead of the cap, Z = −169.5).
+- **Moments.**
+  - Housing ball: about **1.1 N·m** nose-down.
+  - Base ball: lift (10.7 N) × arm reach gives **1.0–1.6 N·m**.
+  - Rev. A's "L ≈ 0, < 0.25 N·m" claim was wrong.
+- **Open item:** measure the real holding torque of the 1" ball clamp. It needs ≥ 3 N·m.
+- **Suction lifter:** pads must avoid grout lines. Prefer EPDM or silicone pads. Use nylon washers to isolate the A4 bolt from the aluminium bridge.
 
 ---
 
-## 7. Camera Horizon Stabilization: Positive Anti-Rotation Indexing
+## 5. Thermal & condensation
 
-### 7.1 Challenge
-* A smooth cylindrical pipe bore provides no inherent angular reference for an internal cylindrical payload.
-* While the asymmetric placement of the $250\text{–}300\text{ g}$ ballast weight at the bottom provides a gravitational self-righting keel torque when horizontal, steep downward tilt angles ($> 45^\circ$) or water turbulence during rugby scrums can momentarily induce rotational roll, tilting the broadcast horizon.
+### 5.1 Thermal
+- The camera dissipates 7–12 W.
+- Rev. A's estimate was recalculated in the review: with conduction through the PVC wall, cap and PMMA in parallel, plus internal convection and radiation, internal air reaches about 40 °C at 7 W and **about 49 °C at 12 W** for the short housing. The rev. B housing has about 50 % more wall area and air volume, so it runs slightly cooler.
+- The camera's +60 °C ambient limit is met with a thin margin at full power. **Disable the IR LEDs**: they aren't needed in a lit pool, they cut power, and they would flare behind the flat port.
+- QA Stage 3 confirms by reading the camera's internal temperature.
 
-### 7.2 Decision: Integrated 12 O'Clock Indexing Tab (Zero Added Parts)
-* **Design Solution:**
-  - An integrated $6.0\text{ mm} \times 2.5\text{ mm} \times 6.0\text{ mm}$ radial tab is 3D-printed directly on the front rim of the retention cradle at 12 o'clock (Top Dead Center).
-  - A matching $6.5\text{ mm} \times 2.5\text{–}3.0\text{ mm}$ notch is filed into the interior non-sealing shoulder of the front Bundbuchse collar.
-* **Hydrostatic Sealing Safeguard:**
-  - The Bundbuchse's primary sealing boundary is its front serrated flat face, clamped against the EPDM face gasket and PMMA viewport disc.
-  - The indexing notch is located strictly on the inner cylindrical shoulder, far inboard of the gasket perimeter.
-  - Zero hull penetrations are introduced, maintaining 100% hydrostatic integrity under 0.55 bar pool pressure.
-* **Benefits:**
-  - 100% positive mechanical constraint against roll (horizon error = $0^\circ$).
-  - Foolproof "Poka-Yoke" insertion: the cradle only seats fully when oriented upright.
-  - Toolless slide-in and pull-out servicing remains preserved.
+### 5.2 Condensation
+- **10 g** of indicating silica gel *(rev. B; 20 g was oversized)* in a breathable pouch, tied to the cradle's 6 o'clock leg, away from the optical path.
+- Capacity ≈ 2 g of water, against ≈ 35 mg of vapour in 3.4 L of air at 25 °C / 45 % RH.
+- Close the housing in dry indoor air.
+
+---
+
+## 6. Wiring & in-housing termination
+- The S/FTP cable enters through the gland and gets an RJ45 plug inside, which mates with the Dahua pigtail jack.
+- The ≈150 mm free space behind the cradle sleeve holds the RJ45 coupling, the stowed (heat-shrunk) auxiliary pigtail leads, and a planar cable coil (min. bend radius 25 mm). That coil gives enough slack to pull the cradle forward out of the front opening.
+
+---
+
+## 7. Camera retention, fit & horizon *(rev. B, tab/notch removed)*
+- **Radial fit, tolerance-proof.** The pipe wall of 5.4 mm is a *minimum* (tolerance +0.8, OD 0/+0.4), so the real bore is 127.6–129.6 mm. A rigid Ø128.2 sleeve could bind or not go in.
+  - The sleeve is now **Ø126.6** (smallest bore − 1.0).
+  - **3 integrated flexible leaves** with ramped bumps (to Ø130.6) centre it and stop rattle across the whole band, flexing 0.5–1.5 mm.
+  - The leaves are part of the print, so there's no extra part.
+- **Axial capture and preload.** Three integrated rear legs reach the cap bottom. A **3 mm** closed-cell foam ring on the lip is compressed by 1 mm against the window. That gives ≈ 50–120 N of axial preload and absorbs ±1 mm of cavity-length tolerance (the old 1.5 mm ring only absorbed ±0.5 mm).
+- **Roll.** It's held by friction from that preload, ≈ 2.5–6 N·m, against roll loads below 0.15 N·m.
+  - **The anti-rotation tab and notch were removed.** They carried no load, and the notch had to be hand-filed ~3 mm from the gasket bore next to the sealing face, which is a leak and contamination risk. Its geometry also depended on an unmeasured web bore.
+  - Repeatable orientation comes from a **paint witness mark** on the flange face and the cradle lip.
+- **Camera in cradle.** Two integrated snap fingers catch behind the camera base. They can only flex outward while the cradle is outside the pipe, so retention is positive once inserted.
+- **Horizon.** The double-ball arm allows roll, so the operator levels the horizon at the ball joint on the live image. The turret's own roll adjustment is available too. Rev. A's "horizon error = 0°" claim was wrong.
+- **Flare.** The foam ring between the cradle lip and the window also blocks internal reflection paths (IR/status LEDs). The lens-to-window gap is ≈ 4.5 mm.

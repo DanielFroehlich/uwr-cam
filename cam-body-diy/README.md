@@ -1,76 +1,60 @@
 # DIY Underwater Camera Housing (`cam-body-diy`)
 
-This directory contains the complete specifications, mechanical designs, bill of materials, 3D printable cradle models, assembly guides, and verification protocols for building a robust, low-cost DIY underwater camera housing.
+Specifications, mechanical design, bill of materials, parametric OpenSCAD models, build guide and QA protocol for a low-cost DIY underwater camera housing.
 
-Designed specifically for **Underwater Rugby (UWR)** broadcasts in pools up to **5.25 m depth**, the housing encloses an intact Dahua 4K IP turret camera powered via Power over Ethernet (PoE).
+It's designed for **Underwater Rugby (UWR)** broadcasts in pools up to **5.25 m deep**, and holds an intact Dahua 4K IP turret camera powered over Ethernet (PoE).
+
+**Design status: rev. B.** This implements fixes 2–7 of the mechanical review ([`design/design_review.md`](design/design_review.md)). No parts have been ordered yet, so values marked ⚠ in [`mechanical_design.md`](design/mechanical_design.md) must be measured on delivery before the pipe is cut.
 
 ---
 
-## 📁 Directory Structure & Navigation
-
-The directory is organized into **requirements** (solution-neutral specifications and decision records) and **design** (concrete engineering deliverables):
+## Directory structure
 
 ```
 cam-body-diy/
-├── README.md                           # This index document
-├── requirements/                       # Requirements engineering & problem framing
-│   ├── requirements.md                 # Functional & performance requirements (WHAT)
-│   ├── requirements_decision.md        # First-principles analysis & architectural decisions
-│   └── design_prompt.md                # Design brief & engineering deliverables specification
-└── design/                             # Concrete mechanical engineering deliverables
-    ├── design_decisions.md             # Detailed engineering design choices & torque derivations
-    ├── mechanical_design.md            # Cut lengths, tolerances, clearances & buoyancy balance
-    ├── diagrams.md                     # Technical schematics compilation with SVG previews
-    ├── generate_diagrams.py            # Python generator script producing scaled SVG diagrams
-    ├── diagrams/                       # Scaled vector SVG engineering schematics
-    │   ├── system_overview.svg         # Overall cross-section & system layout
-    │   ├── front_seal_detail.svg       # Viewport flange compression seal detail
-    │   ├── rear_gland_detail.svg       # Cable gland penetration & strain relief detail
-    │   ├── wall_mount_detail.svg       # Dual suction lifter & scuba ball joint detail
-    │   ├── camera_cradle_detail.svg    # 3D retention cradle cross-section & packaging detail
-    │   └── flange_washer_detail.svg    # Washer seating, edge web & clearance detail
-    ├── bom.md                          # Metric Bill of Materials with EU supplier links (€254.40)
-    ├── build_guide.md                  # Hand-tool step-by-step fabrication & assembly guide
-    ├── camera_cradle.scad              # Parametric OpenSCAD model for internal retention cradle
-    ├── flange_spacer_ring.scad         # Parametric OpenSCAD model for 17mm flange backing spacer ring
-    └── qa_protocol.md                  # Pre-deployment immersion testing & game-day protocol
+├── README.md                     # This index
+├── requirements/                 # Solution-neutral requirements & decision records
+│   ├── requirements.md           # Functional & performance requirements (WHAT)
+│   ├── requirements_decision.md  # First-principles analysis & architecture decisions
+│   └── design_prompt.md          # Design brief used to start the design phase
+└── design/                       # Engineering deliverables
+    ├── design_review.md          # Mechanical review (findings F1–F16) + resolution status
+    ├── design_decisions.md       # Design decisions (rev. B changes marked)
+    ├── mechanical_design.md      # Dimensions, stack-up, clearances, buoyancy, moments
+    ├── housing_params.scad       # Shared parameters + design-rule asserts (single source of truth)
+    ├── full_assembly.scad        # Full assembly model (section / exploded views)
+    ├── camera_cradle.scad        # 3D-printed camera cradle (PETG / PA12)
+    ├── render_views.sh           # Renders the geometry PNGs from the SCAD models
+    ├── renders/                  # Rendered geometry views (PNG)
+    ├── generate_diagrams.py      # Generates the force/moment schematics (SVG)
+    ├── diagrams/                 # rear_gland_detail.svg, wall_mount_detail.svg
+    ├── diagrams.md               # All views with key dimension tables
+    ├── bom.md                    # Bill of materials, EU suppliers (≈ €264)
+    ├── build_guide.md            # Hand-tool build guide
+    └── qa_protocol.md            # Immersion tests, maintenance, game-day checklist
 ```
 
----
-
-## 📑 Document Summaries
-
-### Requirements Phase (`requirements/`)
-- **[`requirements.md`](requirements/requirements.md)**: Specifies the solution-neutral functional and performance requirements: pool depth (5.25 m / 0.55 bar), optical performance (70°–80° underwater HFOV, no vignetting), single S/FTP cable interface, net positive buoyancy (+200 g to +400 g), and build constraints (hand tools, standard EU catalog parts).
-- **[`requirements_decision.md`](requirements/requirements_decision.md)**: Records first-principles analysis using Elon Musk's 5-step engineering algorithm: flat 8 mm PMMA port vs. dome port (Snell's law refraction derivation), single front-access opening vs. dual-opening, mass/buoyancy envelope, and joint torque physics.
-- **[`design_prompt.md`](requirements/design_prompt.md)**: Detailed prompt used to generate all mechanical engineering deliverables, with cross-references to the resulting documents in `design/`.
-
-### Design Phase (`design/`)
-- **[`design_decisions.md`](design/design_decisions.md)**: Logs the concrete mechanical design decisions: single front-access architecture, standard DIN EN ISO 1452 PVC-U 140 mm components, EPDM elastomer selection, first-principles derivation of flange tightening torque ($12\text{–}15\text{ N}\cdot\text{m}$), and external non-penetrating strain relief.
-- **[`mechanical_design.md`](design/mechanical_design.md)**: Engineering sizing, tolerances, and the mathematical mass and buoyancy balance table proving $+255\text{ g}$ net positive lift when tuned with $200\text{ g}$ trim ballast.
-- **[`diagrams.md`](design/diagrams.md)** & **[`generate_diagrams.py`](design/generate_diagrams.py)**: Scaled vector SVG technical schematics covering longitudinal cross-sections, compression flange seals, cable gland strain relief, pool wall suction mounting, the 3D-printed retention cradle cross-section, and the flange bolt washer seating detail.
-- **[`bom.md`](design/bom.md)**: Complete 22-item metric Bill of Materials itemized with standard German/EU suppliers (MCM Systeme, Bauhaus, Hornbach, PVC-Welt, Amazon.de) totaling €254.40 for all housing hardware.
-- **[`build_guide.md`](design/build_guide.md)**: Step-by-step hand-tool workshop guide from cutting and deburring PVC-U pipe, single rear cap hole drilling, solvent welding with Tangit, internal wiring, flange bolting star pattern, through suction mount assembly.
-- **[`camera_cradle.scad`](design/camera_cradle.scad)**: Fully parametric OpenSCAD source code for the 3D-printed internal cradle holding the Dahua turret, 12 o'clock anti-rotation tab, desiccant pouch, and trim ballast weight (printable in PETG or PA12).
-- **[`flange_spacer_ring.scad`](design/flange_spacer_ring.scad)**: Fully parametric OpenSCAD source code for the 3D-printed $17.0\text{ mm}$ rigid backing spacer ring supporting the PMMA disc over the collar step.
-- **[`qa_protocol.md`](design/qa_protocol.md)**: Quality assurance protocols including benchtop low-risk immersion, full pool depth hydrostatic test (5.25 m / 12 h), thermal burn-in, seal maintenance intervals, and field deployment checklists.
-
----
-
-## 📐 Key Specifications at a Glance
+## Key specifications
 
 | Parameter | Specification | Reference |
-| :--- | :--- | :--- |
-| **Target Camera** | Dahua IPC-HDW5842TM-ASE-S3 (8MP 4K, 2.8 mm lens, PoE) | [`bom.md`](design/bom.md) |
-| **Housing Body** | Metric PVC-U pressure pipe ($d_a = 140\text{ mm}$, PN10, cut length $160\text{ mm}$) | [`mechanical_design.md`](design/mechanical_design.md) |
-| **Front Closure** | DN 125 PVC-U Losflansch + Bundbuchse + 17 mm spacer ring with 8× M16 V4A bolts ($14\text{ N}\cdot\text{m}$) | [`design_decisions.md`](design/design_decisions.md) |
-| **Horizon Lock** | 12 o'clock radial indexing tab on cradle mating with Bundbuchse inner collar notch | [`mechanical_design.md`](design/mechanical_design.md) |
-| **Optical Viewport** | Flat $\Phi 250\text{ mm} \times 8\text{ mm}$ cast PMMA disc (no distortion, 74° HFOV, 11 mm edge web) | [`diagrams.md`](design/diagrams.md) |
-| **Primary Seal** | EPDM flat flange gasket DN 125 ($140 \times 192 \times 3\text{ mm}$, Shore A 65) | [`mechanical_design.md`](design/mechanical_design.md) |
-| **Rear Closure** | Solvent-welded PVC-U Klebekappe 140 mm + centered IP68 M16 polyamide (Nylon) gland | [`design_decisions.md`](design/design_decisions.md) |
-| **Strain Relief** | Non-penetrating cable loop secured to $\Phi 140\text{ mm}$ exterior pipe clamp | [`mechanical_design.md`](design/mechanical_design.md) |
-| **Wall Attachment** | Dual-pad aluminum glass suction lifter ($> 70\text{ kg}$ holding force) | [`build_guide.md`](design/build_guide.md) |
-| **Articulation** | 1-inch ($\Phi 25\text{ mm}$) marine scuba ball joint with EPDM friction O-rings | [`diagrams.md`](design/diagrams.md) |
-| **Mass & Buoyancy** | Total mass $5,136\text{ g}$, displacement $5,391\text{ cm}^3$, net lift **$+255\text{ g}$** | [`mechanical_design.md`](design/mechanical_design.md) |
-| **Thermal & Fogging** | Enclosed volume $2.3\text{ L}$, $20\text{ g}$ indicating silica gel pouch | [`qa_protocol.md`](design/qa_protocol.md) |
-| **Hardware Cost** | **€254.40** (standard off-the-shelf catalog components) | [`bom.md`](design/bom.md) |
+|---|---|---|
+| Camera | Dahua IPC-HDW5842TM-ASE-S3 (8 MP, 2.8 mm, PoE) | [bom.md](design/bom.md) |
+| Body | PVC-U pipe d140 × 5.4 (ID 129.2), MCM 03092361, cut length **≈ 250 mm** (weigh-then-cut rule) | [mechanical_design.md](design/mechanical_design.md) |
+| Front closure | **PVC-U Festflansch d140/DN125** (MCM 02230) + **full-face EPDM gasket** EN 1514-1 FF + **8× M10×60 A4 at 8 N·m** | [design_decisions.md](design/design_decisions.md) |
+| Window | Flat cast PMMA Ø250 × 8 (74° underwater HFOV), fully backed by the flange face | [mechanical_design.md](design/mechanical_design.md) |
+| Rear closure | Solvent-welded Klebekappe d140 (MCM 040712), **hand-tapped M16×1.5** for a nylon IP68 gland, 4–8 mm (single penetration, no locknut) | [design_decisions.md](design/design_decisions.md) |
+| Cradle | Printed Ø126.6 sleeve with 3 flexible centering leaves (any bore 127.6–129.6), 3 legs (captured window ↔ cap by a 3 mm foam ring preload that also locks roll), snap-in camera. No anti-rotation tab or notch | [camera_cradle.scad](design/camera_cradle.scad) |
+| Strain relief | Slack loop + rubber-lined A4 P-clip on the A4 pipe clamp | [mechanical_design.md](design/mechanical_design.md) |
+| Mount | Dual-pad suction lifter → 1" scuba balls + double clamp arm → A4 clamp at the rear of the exposed pipe | [build_guide.md](design/build_guide.md) |
+| Buoyancy | System **+372 g** at nominal 250 mm (requirement +200…+400 g), no ballast; weigh-then-cut rule sets the final length | [mechanical_design.md](design/mechanical_design.md) |
+| Moments | ≈ 1.1 N·m at the housing ball, 1.0–1.6 N·m at the base ball. ⚠ Clamp holding torque to be measured | [mechanical_design.md](design/mechanical_design.md) |
+| Fogging | 3.4 L air, 10 g indicating silica gel | [design_decisions.md](design/design_decisions.md) |
+| Cost | **≈ €264** housing and mount hardware (excluding camera) | [bom.md](design/bom.md) |
+
+## Regenerating views
+
+```bash
+cd design
+bash render_views.sh          # geometry PNGs from the SCAD models (OpenSCAD on PATH)
+python3 generate_diagrams.py  # force/moment SVG schematics
+```
