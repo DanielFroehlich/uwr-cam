@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" width="100%" height="100%" style="background:#ffffff; font-family:'Helvetica Neue', Arial, sans-serif;">
+  <defs>
+    <pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <linearGradient id="pvcGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="pmmaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#grid2)"/>
+
+  <!-- Title -->
+  <text x="40" y="45" font-size="20" font-weight="bold" fill="#0f172a">2. FRONT OPTICAL PORT COMPRESSION SEAL DETAIL</text>
+  <text x="40" y="70" font-size="13" fill="#64748b">Scale: 2:1 (Enlarged Detail) | Metric DN 125 Flange Clamp Stack | Hydrostatic Rating ≥ 0.55 bar</text>
+
+  <g transform="translate(180, 0)">
+    <!-- Water Side Label -->
+    <rect x="-150" y="140" width="100" height="380" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/>
+    <text x="-100" y="330" font-size="14" fill="#0284c7" font-weight="bold" text-anchor="middle" transform="rotate(-90, -100, 330)">SUBMERGED POOL WATER (0.55 BAR)</text>
+
+    <!-- Interior Air Side Label -->
+    <text x="500" y="330" font-size="14" fill="#64748b" font-weight="bold" text-anchor="middle" transform="rotate(90, 500, 330)">HOUSING INTERIOR (1.0 BAR DRY AIR)</text>
+
+    <!-- 1. BOLT & WASHERS (FRONT) -->
+    <!-- Bolt Centerline PCD 210 mm -->
+    <line x1="-50" y1="200" x2="550" y2="200" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="8,4"/>
+    <rect x="40" y="180" width="48" height="40" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/> <!-- M16 Head -->
+    <rect x="88" y="125" width="12" height="150" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="2"/> <!-- Front Washer -->
+    <rect x="100" y="125" width="4" height="150" fill="#0f172a"/> <!-- EPDM Protective Washer -->
+    <rect x="88" y="192" width="360" height="16" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/> <!-- Bolt Shaft -->
+
+    <!-- 2. CAST PMMA OPTICAL WINDOW -->
+    <!-- OD 250, matches Losflansch OD exactly at y=95 -->
+    <path d="M 104 95 L 136 95 L 136 600 L 104 600 Z" fill="url(#pmmaGrad)" stroke="#0284c7" stroke-width="2"/>
+    <rect x="104" y="191" width="32" height="18" fill="#ffffff"/> <!-- Hole for bolt -->
+    <text x="120" y="550" font-size="12" fill="#0369a1" font-weight="bold" text-anchor="middle" transform="rotate(-90, 120, 550)">8.0 mm CAST PMMA WINDOW (OD Φ 250 mm)</text>
+
+    <!-- 3. PRIMARY EPDM FLANGE GASKET DN 125 -->
+    <!-- OD 192, ID 140 (Entirely below/inside the bolt PCD!) -->
+    <rect x="136" y="227" width="12" height="117" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+
+    <!-- 4. PVC-U BUNDBUCHSE 140 mm (Fixed Flanged Collar) -->
+    <!-- OD 188. Bolt at Y=208 completely bypasses it! -->
+    <path d="M 148 233 L 220 233 L 220 284 L 400 284 L 400 344 L 148 344 Z" fill="url(#pvcGrad2)" stroke="#1e293b" stroke-width="2"/>
+    <!-- Serrated Grooves on face -->
+    <line x1="148" y1="250" x2="148" y2="260" stroke="#f8fafc" stroke-width="1.5"/>
+    <line x1="148" y1="280" x2="148" y2="290" stroke="#f8fafc" stroke-width="1.5"/>
+    <text x="170" y="280" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="middle" transform="rotate(-90, 170, 280)">BUNDBUCHSE</text>
+
+    <!-- 5. PVC-U PIPE BODY (da=140 mm) -->
+    <rect x="220" y="318" width="280" height="26" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="350" y="335" font-size="11" fill="#f8fafc" font-weight="bold">PVC PIPE (s = 5.4 mm)</text>
+
+    <!-- 6. 3D-PRINTED FLANGE BACKING SPACER RING (Thickness 17 mm, OD 250, ID 194) -->
+    <!-- Sits between PMMA disc / buffer washer and Losflansch, bridging the collar step -->
+    <path d="M 152 95 L 220 95 L 220 233 L 152 233 Z" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+    <rect x="152" y="191" width="68" height="18" fill="#ffffff"/> <!-- Hole for bolt -->
+    <text x="186" y="145" font-size="10" fill="#ffffff" font-weight="bold" text-anchor="middle" transform="rotate(-90, 186, 145)">17 mm SPACER RING</text>
+
+    <!-- 7. REAR EPDM BUFFER WASHER (3.0 mm, OD 30 mm, seated on bolt between PMMA & spacer) -->
+    <rect x="136" y="125" width="16" height="150" fill="#0f172a" stroke="#000000" stroke-width="1"/>
+
+    <!-- 8. LOSFLANSCH DN 125 (Backing Ring) -->
+    <!-- Sits behind collar, OD 250 -->
+    <path d="M 220 95 L 316 95 L 316 284 L 220 284 Z" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+    <rect x="220" y="191" width="96" height="18" fill="#ffffff"/> <!-- Hole for bolt -->
+    <text x="268" y="145" font-size="11" fill="#1e293b" font-weight="bold" text-anchor="middle" transform="rotate(-90, 268, 145)">LOSFLANSCH DN 125</text>
+
+    <!-- 9. REAR WASHER & NYLON LOCKNUT -->
+    <rect x="316" y="125" width="12" height="150" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    <rect x="328" y="180" width="36" height="40" rx="2" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="355" cy="200" r="4" fill="#2563eb"/> <!-- Nylon ring -->
+
+    <!-- CALLOUT ANNOTATIONS -->
+    <line x1="64" y1="180" x2="64" y2="80" stroke="#1e293b" stroke-width="1" marker-start="url(#arr)"/>
+    <text x="64" y="65" font-size="12" fill="#0f172a" font-weight="bold" text-anchor="middle">8x M16 x 80 mm V4A Bolts</text>
+
+    <line x1="120" y1="95" x2="120" y2="50" stroke="#0284c7" stroke-width="1.5" marker-start="url(#arr)"/>
+    <text x="120" y="35" font-size="12" fill="#0284c7" font-weight="bold" text-anchor="middle">8 mm PMMA Disc (OD Φ 250 mm)</text>
+
+    <line x1="144" y1="125" x2="144" y2="70" stroke="#1e293b" stroke-width="1" marker-start="url(#arr)"/>
+    <text x="144" y="55" font-size="10" fill="#0f172a" font-weight="bold" text-anchor="middle">Rear EPDM Buffer</text>
+
+    <line x1="186" y1="95" x2="186" y2="35" stroke="#1e293b" stroke-width="1" marker-start="url(#arr)"/>
+    <text x="186" y="20" font-size="11" fill="#0f172a" font-weight="bold" text-anchor="middle">17 mm Spacer Ring</text>
+
+    <line x1="142" y1="240" x2="60" y2="400" stroke="#1e293b" stroke-width="1.5" marker-start="url(#arr)"/>
+    <text x="60" y="415" font-size="12" fill="#0f172a" font-weight="bold">Primary IBC Seal: EPDM Gasket DN 125</text>
+
+    <line x1="268" y1="95" x2="268" y2="50" stroke="#1e293b" stroke-width="1" marker-start="url(#arr)"/>
+    <text x="268" y="35" font-size="12" fill="#0f172a" font-weight="bold" text-anchor="middle">Losflansch (Backing Ring)</text>
+
+    <!-- Optical Aperture Clear Arrow -->
+    <line x1="104" y1="520" x2="350" y2="520" stroke="#0284c7" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <text x="227" y="540" font-size="12" fill="#0284c7" font-weight="bold" text-anchor="middle">CLEAR OPTICAL APERTURE = Φ 140 mm</text>
+  </g>
+</svg>

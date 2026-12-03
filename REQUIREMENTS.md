@@ -11,6 +11,8 @@ The system connects to multiple IP cameras acting as **RTSP streaming servers** 
 
 The project also includes a dedicated **Camera Simulator Tool (`cam-sim`)** that acts as an RTSP server, reading MP4 video files and exposing dual-resolution streams in an endless loop, enabling end-to-end testing, model training, and tuning without requiring physical underwater cameras.
 
+For physical match deployments, the repository provides the DIY underwater housing specifications, mechanical designs, metric BOM, and build guide in [`cam-body-diy/`](cam-body-diy/).
+
 ---
 
 ### 2. Component Model & System Architecture
@@ -38,6 +40,7 @@ The project also includes a dedicated **Camera Simulator Tool (`cam-sim`)** that
 |                                                                                   |
 |                  +----------------------------------------------+                 |
 |                  |     Physical IP Cameras (2 to 6 Cameras)     |                 |
+|                  |     DIY Underwater Housings (`cam-body-diy/`)|                 |
 |                  |     RTSP Servers (Low-Res & High-Res Feeds)  |                 |
 |                  +----------------------+-----------------------+                 |
 +-----------------------------------------|-----------------------------------------+
@@ -207,3 +210,6 @@ The project also includes a dedicated **Camera Simulator Tool (`cam-sim`)** that
    - Intelligent switching arbitration state machine (`SwitchingArbiter`) enforcing minimum dwell time (anti-flapping), hysteresis margin against current camera, fallback timeout, and manual override.
    - Fully automated end-to-end switching empirically verified against live `cam-sim` dual-resolution feeds and OBS Studio.
    - Test suite expanded to 43 automated tests (100% passing).
+5. **Phase 5: DIY Underwater Camera Housing (`cam-body-diy`) [ACTIVE]**:
+   - Solution-neutral requirements and architecture decision records in [`cam-body-diy/requirements/`](cam-body-diy/requirements/).
+   - Complete mechanical engineering sizing, metric BOM (€254.40), step-by-step hand-tool build guide, OpenSCAD 3D cradle model, and QA verification protocol in [`cam-body-diy/design/`](cam-body-diy/design/).

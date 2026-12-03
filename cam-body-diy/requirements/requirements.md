@@ -5,7 +5,7 @@ Commercially available underwater cameras are prohibitively expensive or lack th
 Camera bodies from diving equipment do not work due to the need for a continuous network cable for live broadcasting and Power over Ethernet (PoE).
 
 This file specifies **WHAT** the housing must achieve — functional and performance requirements, kept solution-neutral.
-Initial first-principles analysis established during requirements engineering is recorded in `requirements_decision.md`. The design phase is initiated via `design_prompt.md`, which logs all concrete design-phase choices into a fresh `design_decisions.md`.
+Initial first-principles analysis established during requirements engineering is recorded in [`requirements_decision.md`](requirements_decision.md). The design phase is initiated via [`design_prompt.md`](design_prompt.md), which logs all concrete design-phase choices into a fresh [`design_decisions.md`](../design/design_decisions.md).
 
 # Requirements
 
