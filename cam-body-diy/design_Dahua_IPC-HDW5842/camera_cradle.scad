@@ -46,7 +46,7 @@ leg_length    = cradle_total - sleeve_length;          // 150.5
 /* [Rear legs] */
 leg_angles    = [30, 150, 270];   // 270 = 6 o'clock (desiccant leg); 12 o'clock kept free for cable
 leg_width     = 8.0;
-leg_radial    = 5.0;
+leg_radial    = cradle_wall;
 
 /* [Snap fingers] */
 snap_width    = 12.0;
@@ -113,11 +113,15 @@ module rear_leg(a) {
         difference() {
             translate([cradle_od/2 - leg_radial, -leg_width/2, sleeve_length - 1])
                 cube([leg_radial, leg_width, leg_length + 1]);
+                
+/* no desiccant tie slots - the legs are too thin for this
+                
             if (a == 270)   // desiccant tie slots
                 for (z = [sleeve_length + 20, sleeve_length + 60])
                     translate([cradle_od/2 - leg_radial - 1, -leg_width/2 + 2, z])
                         cube([leg_radial + 2, leg_width - 4, 4]);
-        }
+*/
+                        }
 }
 
 module camera_retention_cradle() {
@@ -139,6 +143,7 @@ module camera_retention_cradle() {
     for (a = leaf_angles) rotate([0, 0, a]) leaf_bump();
     // snap hooks
     for (a = [0, 180]) rotate([0, 0, a]) snap_hook();
+    
     // internal friction ribs (anti-roll of camera in cradle)
     for (ang = [60, 120, 240, 300])
         rotate([0, 0, ang])

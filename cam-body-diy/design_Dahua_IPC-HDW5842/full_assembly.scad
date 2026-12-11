@@ -17,7 +17,16 @@
  * ============================================================================
  */
 
+
+// TODOS:
+// 1: What prevents the camera from sliding against the window? I think we need a small rim in front of the housing.
+// 2: can the camera slide in from back? arent the rear legs too thick? --> Fixed
+// 3: Arent the rear legs to thin now? Any danger that they crack? Maybe haven some rings 1cm to stabilize/protect?
+// 4: internal friction ribs: are those realy friction? should they be slighty rotated?
+// 5: verfiy against printing provider design Designrichtlinien
+ 
 include <housing_params.scad>
+
 use <camera_cradle.scad>
 
 $fn = 120;
@@ -35,6 +44,7 @@ show_cradle       = true;
 show_camera       = true;
 show_gland        = true;
 show_mount        = true;
+
 
 /* [Colours] */
 color_pmma   = [0.82, 0.94, 1.00, 0.40];
