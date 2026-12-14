@@ -33,28 +33,29 @@
 
 ## Mechanical Specifications MEASURED
 
-###  Outer Diameter Body (main barrel)
-rear end: 68,0mm
-bigges diameter: 70mm at center length 
-front end: 68,0mm
+### Outer Diameter Body (main barrel)
+- Rear end: 68.0 mm
+- Largest diameter: 70.0 mm at mid-length
+- Front end: 68.0 mm
 
-###  total length:
-core body: 89,56mm (front to backside)
-cable hole length: 8mm
-cable hole diameter: 17,5mm
-total length: 98,3mm (front to cabe hole end
+### Total Length
+- Core body: 89.56 mm (front face to rear face)
+- Cable hole length: 8 mm
+- Cable hole diameter: 17.5 mm
+- Total length: 98.3 mm (front face to cable-hole end)
 
-###  core body screw holes on backside
-could be use to fixate a craddle, anti rotation 
-3x Ø6.5mm, len >8mm 
+### Core Body Screw Holes on Rear Face
+- Can be used to fixate a cradle and prevent rotation: 3× Ø 6.5 mm, depth > 8 mm
 
-### bracket and pigtail
-bracket mounting foot can be removed.
-pigtail needs to be cut and cable crimped, that is acceptable. 
-require at least 5cm room in the back for cable connection and loop better 10cm, depen
+### Bracket and Pigtail
+- The bracket mounting foot can be removed.
+- The factory pigtail connector is cut off; a standard 8P8C RJ45 plug is crimped to the camera cable
+  (T568B). The DC branch is cut and sealed. Measure the conductor count/gauge, jacket OD, colour code
+  and connector length before cutting.
+- Require at least 5 cm of room behind the camera for the cable connection and service loop; 10 cm is preferred. The housing provides 114 mm.
 
-### weight
-main barrel, without pigtail: 365g
+### Weight
+- Main barrel, without pigtail: 365 g
 
 
 ## 3. Optical & Sensor Specifications
@@ -110,7 +111,7 @@ main barrel, without pigtail: 365g
 
 ## 6. Connectivity & Interfaces
 
-* **Network Interface:** 1× RJ45 10M/100M self-adaptive Ethernet port (on camera pigtail cable).
+* **Network Interface:** 1× RJ45 10M/100M self-adaptive Ethernet port on the camera pigtail cable; the factory connector is replaced by a field-crimped RJ45 plug.
 * **Storage Interface:** Built-in micro SD/microSDHC/microSDXC slot, up to 512 GB.
 * **Network Protocols:** TCP/IP, ICMP, HTTP, HTTPS, FTP, DHCP, DNS, DDNS, RTP, RTSP, NTP, UPnP, SMTP, IGMP, 802.1X, QoS, IPv4, IPv6, UDP, Bonjour, SSL/TLS, PPPoE, SNMP, ARP, WebSocket.
 * **APIs:** Open Network Video Interface (Profile S, Profile G, Profile T), ISAPI, SDK.
