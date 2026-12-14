@@ -3,11 +3,11 @@
  * DIY Underwater Camera Housing (Hikvision DS-2CD2086G2-IU/C) - Full Assembly
  * ============================================================================
  * Source of truth for dimensions: housing_params.scad
- * Front closure : PVC-U Festflansch mit Klebemuffe d110/DN100 (MCM 02228)
+ * Front closure : PVC-U Festflansch mit Klebemuffe d110/DN100 (PVC-Welt AF0704)
  *                 + full-face EPDM gasket EN 1514-1 FF DN100 (220 x 120 x 3)
  *                 + 8 mm cast PMMA window 220, 8x M10x60 A4 @ 8 N·m
  * Body          : PVC-U pipe d110 x 4.2, cut length L = 204 (fixed)
- * Rear closure  : PVC-U Klebekappe d110 (MCM 040710), tapped M16x1.5 for a
+ * Rear closure  : PVC-U flat Endkappe d110 (PVC-Welt AF0819), tapped M16x1.5 for a
  *                 nickel-plated BRASS IP68 gland, 4-8 mm (no locknut)
  * Mount         : dual-pad suction lifter (2x Ø118, lever, aluminium) on the
  *                 tiled wall -> M8 adapter -> 1" base ball -> double-ball arm
@@ -222,7 +222,7 @@ module part_plate_foam() {   // compressed disc on the cradle rear plate
 module part_clamp() {
     translate([0, 0, z_clamp - clamp_width / 2]) ring(pipe_od + 8, pipe_od + 1, clamp_width);
     translate([pipe_od / 2 + 2, 0, z_clamp]) rotate([0, 90, 0]) {
-        cylinder(d = 16, h = 14);                                   // clamp ear
+        cylinder(d = 16, h = 14);                                   // clamp boss
         translate([0, 0, 14 + 12]) sphere(d = ball_dia);            // 1" housing ball
     }
 }
@@ -233,7 +233,7 @@ module part_clamp_liner() {
 /* ---- Suction lifter, wall and articulation arm (housing frame) ----
    The WALL IS BEHIND THE HOUSING and PERPENDICULAR to the optical axis.
    The camera looks +Z, away from the wall, into the pool; the cap faces the
-   wall. The clamp ear on the rear exposed pipe points +X with the 1" housing
+   wall. The clamp boss on the rear exposed pipe points +X with the 1" housing
    ball at x = ball_x. The 90 mm double-ball arm runs rearward along the axis
    at x = ball_x, beside the housing, to the base ball on the lifter bridge.
    The pads lie side by side on the wall face z = wall_z, at x = ball_x ± 70.

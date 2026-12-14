@@ -27,12 +27,12 @@ to the P-clip on the lifter bar.
 
 | Item | Value |
 |---|---|
-| Window face to wall face | 348.5 mm |
-| Cap to wall clearance | 116 mm |
+| Window face to wall face | 354.0 mm |
+| Cap to wall clearance | 122.5 mm |
 | Double-ball arm | 150 mm |
 | Pad centres | 140 mm |
-| Window face to cap rear face | 232.5 mm |
-| Clamp centre, Z | −138.5 mm |
+| Window face to cap rear face | 231.5 mm |
+| Clamp centre, Z | −144.0 mm |
 
 ## 2. Side cutaway — internal layout
 
@@ -53,7 +53,7 @@ Half section, near half removed (`cut_angle = 180`).
 | Cradle legs | 3 × 8 × 3.5 mm, 107 mm, tie ring at 65 % |
 | Desiccant | 10 g, tied to the rear plate, off-axis |
 | Termination | DIGITUS Cat 6A shielded keystone + standard RJ45 plug, behind the stub (T568B, no splice) |
-| Free bore behind the stub (to the cap inner bottom) | 114 mm |
+| Free bore behind the stub (to the cap inner bottom) | 112 mm |
 | Gland | brass M16 × 1.5 in the cap base |
 
 ## 2b. Internal termination — keystone and RJ45 plug
@@ -74,8 +74,8 @@ clamp; shielding ends at the keystone.
 | Camera cable run | 15 … 25 mm (20 nominal) |
 | Termination stack | ≈ 61 mm |
 | Keystone rear | ≈ −169.5 mm |
-| External cable run | ≈ 53 mm |
-| Free bore | 114 mm (≈ 53 mm spare) |
+| External cable run | ≈ 51 mm |
+| Free bore | 112 mm (≈ 51 mm spare) |
 | Shield | external foil/drain bonded at the keystone; no camera-side shield |
 | Mounting | floating inline; no holder, no cable ties |
 
@@ -112,7 +112,7 @@ window, gasket, flange plate, then the camera front with the cradle collar and t
 | Washer DIN 9021 | 2.5 mm |
 | PMMA window | 8.0 mm |
 | Gasket, compressed | 2.5 mm (free 3.0) |
-| Flange plate | 23 mm |
+| Flange plate | 22 mm |
 | Washer + nut | 2.5 + 10 mm |
 | Bolt | M10 × 60 A4-70 at 8 N·m |
 
@@ -122,7 +122,7 @@ window, gasket, flange plate, then the camera front with the cradle collar and t
 
 The cable leaves the gland, turns around the cap edge, and runs forward along the pipe underside.
 The P-clip on the lifter bar (wall-fixed) takes the axial pull. The slack loop between the gland and
-the clip absorbs pan and tilt. The view is a side profile in the 116 mm gap between the cap and the
+the clip absorbs pan and tilt. The view is a side profile in the 122.5 mm gap between the cap and the
 wall; the near part of the housing is cut away.
 
 | Feature | Value |
@@ -144,7 +144,7 @@ nut. The keystone sits inside the rear bore and is not visible in this view.
 | Feature | Value |
 |---|---|
 | Tap drill | Ø 14.5 |
-| Thread engagement | ≥ 8 mm of cap base (10 mm nominal) |
+| Thread engagement | ≥ 8 mm of cap base (11 mm nominal) |
 | O-ring seal face | flat outer cap face |
 | Pull-off path | P-clip to the lifter, not the gland |
 
@@ -175,7 +175,7 @@ runs along the axis to the 1" housing ball on the rear pipe clamp.
 
 | Feature | Value |
 |---|---|
-| Cage diameter | 99.6 mm (bore 100.2 … 102.0) |
+| Cage diameter | 99.6 mm (bore 100.2 … 101.6) |
 | Front collar | Ø 99.6, aperture Ø 78, finger notches at 3 and 9 o'clock |
 | Axial shoulder stop | Ø 78 / Ø 69.2 × 4 mm at the camera Ø68 → Ø70 step, on 3 struts |
 | Centring ring | Ø 70.4 × 16 mm on the Ø 70.0 camera mid band |

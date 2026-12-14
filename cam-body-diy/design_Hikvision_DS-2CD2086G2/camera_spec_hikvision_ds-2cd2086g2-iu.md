@@ -52,7 +52,7 @@
 - The factory pigtail connector is cut off; a standard 8P8C RJ45 plug is crimped to the camera cable
   (T568B). The DC branch is cut and sealed. Measure the conductor count/gauge, jacket OD, colour code
   and connector length before cutting.
-- Require at least 5 cm of room behind the camera for the cable connection and service loop; 10 cm is preferred. The housing provides 114 mm.
+- Require at least 5 cm of room behind the camera for the cable connection and service loop; 10 cm is preferred. The housing provides 112 mm.
 
 ### Weight
 - Main barrel, without pigtail: 365 g

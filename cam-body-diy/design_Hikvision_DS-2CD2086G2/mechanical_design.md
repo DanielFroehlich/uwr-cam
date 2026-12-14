@@ -18,9 +18,9 @@ The housing has one pressure opening. The front viewport is also the service ope
 1. 8 × M10 bolt set, EPDM pads and DIN 9021 washers
 2. PMMA window Ø 220 × 8
 3. Full-face EPDM gasket, EN 1514-1 Form FF DN100 (Ø 220 × Ø 120 × 3, compressed 2.5)
-4. Festflansch d110 / DN100 (glued socket flange, MCM 02228)
+4. Festflansch d110 / DN100 (glued socket flange, PVC-Welt AF0704.000.110)
 5. PVC-U pipe d110 × 4.2, cut length L = 204 mm (fixed by packing, §5)
-6. Klebekappe d110 (glued cap, MCM 040710), tapped M16 × 1.5
+6. Klebekappe d110 (flat glued cap, PVC-Welt AF0819.000.110), tapped M16 × 1.5
 7. Brass IP68 cable gland, 4 … 8 mm clamping range
 8. External strain relief: P-clip on the lifter bar plus slack loop (wall behind)
 
@@ -31,53 +31,53 @@ The housing has one pressure opening. The front viewport is also the service ope
 | Window front face | 0.0 | datum |
 | Window rear face | −8.0 | |
 | Flange sealing face | −10.5 | gasket compressed to 2.5 mm |
-| Flange plate rear face | −33.5 | plate 23 mm |
-| Pipe front end (pipe stop) | −15.5 | 5 mm flange web |
-| Flange hub end | −76.5 | socket 61 mm, start of exposed pipe |
+| Flange plate rear face | −32.5 | plate 22 mm |
+| Pipe front end (pipe stop) | −16.5 | 6 mm flange web |
+| Flange hub end | −104.5 | socket 88 mm, start of exposed pipe |
 | Camera front face | −10.2 | 2.2 mm behind the window inner face |
 | Camera rear face | −99.8 | core 89.56 mm |
 | Cable stub end | −108.5 | total 98.3 mm |
 | Keystone rear (nominal) | −169.5 | floating; camera cable run 20 mm |
 | Cradle rear plate | −102.0 … −107.0 | plate 5 mm, foam 2.2 mm behind the camera |
-| Pipe rear end | −219.5 | |
-| Cap front edge on pipe | −158.5 | socket 61 mm |
-| Cap inner bottom | −222.5 | gap 3 mm |
-| Cap outer face | −232.5 | base 10 mm |
-| Gland rear end | −254.5 | gland length 22 mm |
-| Clamp centre | −138.5 | rear exposed pipe, 20 mm from the cap edge |
-| Overall length | ≈ 255 | incl. gland (excl. bolt heads and cable loop) |
+| Pipe rear end | −220.5 | |
+| Cap front edge on pipe | −159.0 | socket 61.5 mm |
+| Cap inner bottom | −220.5 | flat cap, pipe bottoms out |
+| Cap outer face | −231.5 | base 11 mm |
+| Gland rear end | −253.5 | gland length 22 mm |
+| Clamp centre | −144.0 | rear exposed pipe, 15 mm from the cap edge |
+| Overall length | ≈ 254 | incl. gland (excl. bolt heads and cable loop) |
 
 Derived quantities (echoed by `full_assembly.scad`):
 
 | Quantity | Value |
 |---|---|
-| Exposed pipe length | 82 mm (flange hub end to cap edge) |
-| Internal cavity length | 214.5 mm (window inner face to cap inner bottom) |
-| Free bore behind the camera stub | 114 mm to the cap inner bottom (spec: ≥ 50 mm) |
+| Exposed pipe length | 54.5 mm (flange hub end to cap edge) |
+| Internal cavity length | 212.5 mm (window inner face to cap inner bottom) |
+| Free bore behind the camera stub | 112 mm to the cap inner bottom (spec: ≥ 50 mm) |
 | Termination stack | 61 mm (camera cable run 20 + exposed plug 11 + keystone 30) |
-| External cable run | 53 mm (keystone rear to cap inner bottom) |
-| Bolt stack, free gasket | 50.5 mm (bolt 60 mm) |
+| External cable run | 51 mm (keystone rear to cap inner bottom) |
+| Bolt stack, free gasket | 49.5 mm (bolt 60 mm) |
 
 ## 2. Component dimensions
 
 | Component | Dimensions | Status |
 |---|---|---|
-| Pipe PVC-U d110 PN10, SDR 26 | OD 110, wall 4.2 (minimum), ID 101.6; bore tolerance band 100.2 … 102.0 | MCM 030111 |
-| Festflansch d110 / DN100 | OD 220, plate 23, overall 66, web 5, socket 61, PCD 180, 8 × Ø 18, hub OD 131 | MCM 02228; hub ⚠ |
+| Pipe PVC-U d110 PN10, SDR 26 | OD 110, wall 4.2 (minimum), ID 101.6; published bore band 100.2 … 101.6 | PVC-Welt AR0110.P10 |
+| Festflansch d110 / DN100 | OD 220, plate 22, overall 94, web 6, socket 88, PCD 180, 8 × Ø18, hub OD 131, bore ≈Ø105.8 | PVC-Welt AF0704; web bore ⚠ |
 | Gasket EN 1514-1 FF DN100 | 220 × 120 × 3, 8 × Ø 18 on PCD 180 | diconfa; hole pattern ⚠ |
 | PMMA window | Ø 220 × 8, 8 × Ø 18 on PCD 180, polished edges | |
 | Bolts | M10 × 60 DIN 933 A4-70; washers DIN 9021 10.5 × 30 × 2.5; nuts DIN 985 | |
 | EPDM pads | 10.5 × 30 × 1.5 under each front washer | |
-| Klebekappe d110 | socket ≈ 61, base ≥ 8 (10 used), gap 3, OD ≈ 128 | MCM 040710; dimensions ⚠ |
+| Klebekappe d110 | flat cap, socket 61.5, base ≈11, gap 0, OD 125 | PVC-Welt AF0819; dimensions ⚠ |
 | Cable gland | brass nickel-plated, M16 × 1.5, IP68, clamp 4 … 8 mm, O-ring on the outer face | product ⚠ |
 | Camera | Ø 68.0 front/rear, Ø 70.0 mid, core 89.56, total 98.3, stub Ø 17.5 × 8, 365 g | measured spec |
 | Camera rear holes | 3 × Ø 6.5, depth > 8, on PCD unknown, angles unknown, not threaded | ⚠ |
 | Cradle | cage Ø 99.6, front collar Ø 99.6 / aperture Ø 78, shoulder stop Ø 78 / Ø 69.2 × 4, centring ring Ø 70.4 × 16, plate Ø 80 × 5, Ø 22 centre hole, pins Ø 6.2 × 4 | modeled |
 | Keystone module | DIGITUS Cat 6A shielded tool-free, ≈ 14.5 × 19.5 × 30, with shield/strain-relief clamp | product ⚠ |
 | RJ45 plug | 8P8C, ≈ 11.7 × 8.6 × 23; boot ≤ 20 mm to pass the Ø 22 plate hole | product ⚠ |
-| Clamp | A4 Ø 110 rubber-lined, width 30, 1" ball on the ear | |
+| Clamp | V4A/AISI 316 Ø107…112, EPDM-lined, width 20, M6 screw, M8/M10 mounting boss; 1" ball stud in the boss | product ⚠ |
 | Suction lifter | 2 × Ø 118 pads at 140 mm centres, lever-actuated, aluminium body | product ⚠ |
-| Wall position | behind the cap, face at Z = −348.5 (116 mm clearance) | modeled |
+| Wall position | behind the cap, face at Z = −354.0 (122.5 mm clearance) | modeled |
 | Double-ball arm | 150 mm, 1" system | stock |
 
 ## 3. Front closure: stack, preload and strength
@@ -156,12 +156,12 @@ deliver a short high load. 8 mm cast PMMA distributes that load over the full fl
 
 ### 4.3 Service loop and cable
 
-- Free bore behind the stub: **114 mm** to the cap inner bottom (the real back wall; the pipe bore is
+- Free bore behind the stub: **112 mm** to the cap inner bottom (the real back wall; the pipe bore is
   open through the cap). The camera spec asks for ≥ 50 mm.
 - Termination: the external S/FTP cable is punched down to a **DIGITUS Cat 6A shielded tool-free
   keystone** behind the stub. A standard 8P8C RJ45 plug is crimped onto the camera cable (T568B) and
   mates with the keystone. The keystone and plug float inline; nominal stack 61 mm (camera cable run
-  20 + exposed plug 11 + keystone 30), external cable run 53 mm, axial spare 53 mm. The plug passes
+  20 + exposed plug 11 + keystone 30), external cable run 51 mm, axial spare 51 mm. The plug passes
   the Ø 22 plate hole; the keystone stays behind it. The external cable foil/drain is bonded to the
   module shield clamp; shielding ends at the keystone.
 - The keystone and plug are not mounted: they settle on the two cable runs. Keep the desiccant out
@@ -212,9 +212,9 @@ Values marked ⚠ must be replaced by weighed values. The housing is **negative*
 | PMMA window Ø 220 × 8 | 362 | 304 | −58 |
 | Gasket 220 / 120 × 3 | 80 | 67 | −13 |
 | 8 × M10 bolt sets (bolt, 2 washers, nut, pad) | 478 | 60 | −418 |
-| Festflansch d110 / DN100 ⚠ | 1050 | 740 | −310 |
+| Festflansch d110 / DN100 (PVC-Welt) ⚠ | 1050 | 740 | −310 |
 | PVC-U pipe d110 × 4.2, L = 204 | 404 | 285 | −119 |
-| Klebekappe d110 ⚠ | 140 | 99 | −41 |
+| Klebekappe d110 (PVC-Welt, flat) ⚠ | 140 | 99 | −41 |
 | Brass gland + O-ring ⚠ | 30 | 4 | −26 |
 | A4 clamp + P-clip ⚠ | 170 | 30 | −140 |
 | Camera (external envelope 315 cm³ ⚠) | 365 | — | −365 |
@@ -234,13 +234,17 @@ The complete system sinks with about 1.05 kg negative lift. This is the accepted
 row if needed. A ±10 g change shifts the complete-system net lift by ±10 g; if the row changes,
 update the exact figures in §5.3, D9 and the README.
 
+⚠ The PVC-Welt flange (94/88) and flat cap (125/61.5/11) are dimensionally different from the Cepex
+estimates in the table. Weigh both parts and update the flange/cap rows and the net-lift figures
+before relying on the −1.05 kg value.
+
 ### 5.4 Length is fixed; buoyancy is a recorded result
 
 The hull length is set by packing (D9), not by a trim rule:
 
-- Camera service space: ≥ 50 mm (spec), 114 mm actual.
-- Clamp seat: the 30 mm clamp plus 20 mm margin must sit on the exposed pipe (82 mm).
-- Lower bound: L = 172 mm (clamp). It still gives 82 mm behind the camera but no margin.
+- Camera service space: ≥ 50 mm (spec), 112 mm actual.
+- Clamp seat: the 20 mm clamp plus 20 mm margin must sit on the exposed pipe (54.5 mm).
+- Lower bound: L ≈ 190 mm (40 mm clamp seat). L = 204 mm keeps 54.5 mm exposed pipe.
 
 After assembly, weigh the complete housing (dry) on a kitchen scale and record the result. The
 expected mass is about 4.24 kg. A large difference (more than ± 200 g) means a part is missing or
@@ -269,7 +273,7 @@ cable lengths and the pigtail lengths. One metre of pipe makes three housings (3
 | Item | Value |
 |---|---|
 | Drill for the gland thread | Ø 14.5, hand-tapped M16 × 1.5 |
-| Cap base thickness at the tapped hole | ≥ 8 mm (10 mm nominal) ⚠ must measure |
+| Cap base thickness at the tapped hole | ≥ 8 mm (≈11 mm nominal for PVC-Welt AF0819) ⚠ must measure |
 | Gland torque | 4 … 6 N·m; never above 8 N·m into PVC |
 | Gland seal | O-ring on the flat outer cap face; elastomer insert on the jacket |
 | Cable compression | Ø 6.2 in a 4 … 8 mm clamp range, about 1.1 mm compression |
@@ -288,14 +292,14 @@ the wall into the pool; the cap faces the wall.
 
 | Quantity | Value |
 |---|---|
-| Wall face, Z | −348.5 mm |
-| Window face to wall face | 348.5 mm |
-| Cap rear face to wall face (clearance) | 116 mm |
-| Housing ball, Z / radial | −138.5 / 83 mm |
-| Base ball on the lifter, Z | −288.5 mm |
+| Wall face, Z | −354.0 mm |
+| Window face to wall face | 354.0 mm |
+| Cap rear face to wall face (clearance) | 122.5 mm |
+| Housing ball, Z / radial | −144.0 / 83 mm |
+| Base ball on the lifter, Z | −294.0 mm |
 | Double-ball arm | 150 mm, along the axis at x = 83 mm |
 | Pads | Ø 118 mm, side by side at x = 83 ± 70 mm, on the wall |
-| Furthest housing point from the ball | ≈ 174 mm |
+| Furthest housing point from the ball | ≈ 180 mm |
 
 The 150 mm arm keeps the wall 210 mm behind the ball. The housing therefore clears the wall through
 the full ± 45° pan and tilt (174 mm < 210 mm). A 90 mm arm would put the wall 150 mm behind the ball
@@ -336,7 +340,7 @@ and block the rearward pan.
 
 ### 7.4 Position for minimum moment
 
-The clamp sits at Z = −138.5 mm, as close to the cap as the exposed pipe allows. The weight centre
+The clamp sits at Z = −144.0 mm, as close to the cap as the exposed pipe allows. The weight centre
 is at −79 mm. Every millimetre of rearward movement of the ball reduces the pitch moment on the
 ball by the matching share of the vertical force.
 

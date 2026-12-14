@@ -12,36 +12,37 @@
  * brass M16x1.5 cable gland (sole penetration).
  *
  * Values marked  // ⚠ MEASURE  are NOT published by the EU supplier
- * (mcm-systeme.de) or the camera maker and are taken from manufacturer
+ * (pvc-welt.de) or the camera maker and are taken from manufacturer
  * datasheets, standards, or estimated. Measure the real part on delivery and
  * update the value here; every derived dimension and assert below follows
  * automatically. See build_guide.md step 1 (measure-on-delivery list).
  * ============================================================================
  */
 
-/* [PVC-U pipe: MCM 030111, d110 PN10, s = 4.2 (SDR 26)] */
+/* [PVC-U pipe: PVC-Welt AR0110.P10.001-01, d110 PN10, s = 4.2 (SDR 26)] */
 pipe_od          = 110.0;
 pipe_wall        = 4.2;    // minimum wall, SDR 26 (110/26); NOT EN 1452 SDR 21 (s = 5.3)
 pipe_id          = pipe_od - 2 * pipe_wall;   // 101.6 nominal (min. wall) - geometry & air volume
-// Pressure-pipe tolerances (ISO 11922-1 class B): wall is a MINIMUM
-// with +0.7 tolerance -> real bore 100.2 ... 102.0.  ⚠ MEASURE: replace by measured bore
-pipe_od_tol      = 0.4;
+// PVC-Welt/HTC pipe: EN 1452-2 PN10, wall min 4.2, published DN (bore) max 101.6
+// per DIN 8062. The wall is a minimum with +0.7 tolerance -> real bore 100.2 ... 101.6.
+// ⚠ MEASURE: replace by the measured bore. (The old Cepex/ISO 102.0 upper bound is dropped.)
+pipe_od_tol      = 0.4;    // outer-diameter tolerance (not used for the bore maximum)
 pipe_wall_tol    = 0.7;
 pipe_id_min      = pipe_od - 2 * (pipe_wall + pipe_wall_tol);   // 100.2
-pipe_id_max      = pipe_od + pipe_od_tol - 2 * pipe_wall;       // 102.0
+pipe_id_max      = 101.6;  // published DN maximum for this pipe
 pipe_length      = 204.0;  // cut length, FIXED by packing (see mechanical_design.md §5):
-                           // 50 mm camera-spec service space behind the stub with margin
-                           // (114 mm actual), clamp seat on the exposed pipe.
-                           // Buoyancy is NEGATIVE by design: complete system -1054 g.
+                           // 112 mm free bore behind the stub at the PVC-Welt cap/flange
+                           // (≈54.5 mm exposed pipe for the clamp).
+                           // Buoyancy is NEGATIVE by design; re-weigh PVC-Welt cap/flange.
 
-/* [Festflansch mit Klebemuffe d110 / DN100: MCM 02228 (Cepex 05 25 110)] */
-ff_od            = 220.0;  // Cepex A (EN 1092-1 PN10 DN100 flange plate)
-ff_thick         = 23.0;   // Cepex H1 (flange plate)  ⚠ MEASURE
-ff_overall       = 66.0;   // Cepex H  (sealing face to end of hub)
-ff_z             = 5.0;    // Cepex Z  (face to pipe stop = web thickness)
-ff_socket_depth  = ff_overall - ff_z;   // 61 = DIN 8063 0.5*d + 6
-ff_hub_od        = 131.0;  // ⚠ MEASURE (Cepex flange-adaptor table value)
-ff_web_bore      = 101.6;  // ⚠ MEASURE: bore of the 5 mm web in front of the pipe stop
+/* [Festflansch mit Bundbuchse/Klebemuffe d110 / DN100: PVC-Welt AF0704.000.110 (HTC)] */
+ff_od            = 220.0;  // A (flange plate OD)
+ff_thick         = 22.0;   // F (flange plate)  ⚠ MEASURE
+ff_overall       = 94.0;   // G (sealing face to end of hub)
+ff_z             = 6.0;    // G - H (face to pipe stop = web thickness)
+ff_socket_depth  = ff_overall - ff_z;   // 88 = H
+ff_hub_od        = 131.0;  // STEP ≈131.2
+ff_web_bore      = 105.8;  // ⚠ MEASURE: STEP shows ≈Ø105.8; must be >= cage_od + 0.5
                            // gating value: must be >= cage_od + 0.5, the cradle passes through it
 pcd              = 180.0;  // DN100 PN10/16
 num_bolts        = 8;
@@ -71,11 +72,11 @@ nut_h            = 10.0;   // DIN 985 M10
 thread_pitch     = 1.5;
 bolt_torque_nm   = 8;      // 6-10 N·m, crosswise, 3 passes; gasket stress ~1.3 MPa
 
-/* [Rear cap: PVC-U Klebekappe d110, MCM 040710 (Cepex)] */
-cap_socket_depth = 61.0;   // ⚠ MEASURE (DIN 8063 0.5*d + 6 assumed)
-cap_od           = 128.0;  // ⚠ MEASURE
-cap_gap          = 3.0;    // ⚠ MEASURE: pipe end to inner bottom face (dome!)
-cap_base         = 10.0;   // ⚠ MEASURE: must be >= 8 mm for the tapped M16x1.5 gland hole
+/* [Rear cap: PVC-U Endkappe/Klebekappe flach d110, PVC-Welt AF0819.000.110 (HTC)] */
+cap_socket_depth = 61.5;   // L1 (usable glue depth)
+cap_od           = 125.0;  // D1
+cap_gap          = 0.0;    // flat cap: the pipe bottoms out on the inner face (no dome)
+cap_base         = 11.0;   // L - L1; must be >= 8 mm for the tapped M16x1.5 gland hole
 
 /* [Cable gland: nickel-plated BRASS M16x1.5, IP68 (NOT nylon: no cold-flow)] */
 gland_torque_nm  = 5;      // hand-tight + 1/4 turn; 4-6 N·m, never > 8 N·m into PVC
@@ -126,8 +127,8 @@ front_aperture   = 78.0;   // cradle front collar aperture: camera Ø70 passes w
                            //  intrude into the 111° light cone just outside the camera.
                            //  The axial datum is the printed shoulder on the Ø68->Ø70 step.)
 
-/* [Pipe clamp position] */
-clamp_width      = 30.0;
+/* [Pipe clamp position: PVC-Welt EZ0002.107.112, V4A/EPDM, B = 20 mm] */
+clamp_width      = 20.0;
 
 /* [Wall mount mockup: dual-pad suction lifter (2x Ø118, lever, aluminium)]
    The wall is BEHIND the housing and PERPENDICULAR to the optical axis: the
@@ -143,7 +144,7 @@ arm_len          = 150.0;  // stock 1" double-ball arm: wall ball -> housing bal
                            // 150 mm keeps the wall 210 mm behind the ball, so the housing
                            // rear (174 mm radius) clears it through the full +/-45 deg sweep
 lifter_depth     = 60.0;   // wall face -> base-ball centre (body + boss)
-ball_x           = pipe_od / 2 + 2 + 14 + 12;   // 83: clamp ear + ball radial offset
+ball_x           = pipe_od / 2 + 2 + 14 + 12;   // 83: clamp M8/M10 boss + ball stud ⚠ MEASURE
 // wall_clearance is derived below (cap rear face -> wall face)
 
 /* ============================================================================
@@ -165,29 +166,29 @@ ball_x           = pipe_od / 2 + 2 + 14 + 12;   // 83: clamp ear + ball radial o
    ============================================================================ */
 z_pmma_rear      = -pmma_thick;                       //   -8.0
 z_ff_face        = z_pmma_rear - gasket_compressed;   //  -10.5
-z_ff_rear        = z_ff_face - ff_thick;              //  -33.5
-z_ff_hub_end     = z_ff_face - ff_overall;            //  -76.5
-z_pipe_front     = z_ff_face - ff_z;                  //  -15.5
-z_pipe_rear      = z_pipe_front - pipe_length;        // -219.5
-z_cap_socket_end = z_pipe_rear + cap_socket_depth;    // -158.5 (front edge of cap)
-z_cap_inner      = z_pipe_rear - cap_gap;             // -222.5
-z_cap_rear       = z_cap_inner - cap_base;            // -232.5
+z_ff_rear        = z_ff_face - ff_thick;              //  -32.5
+z_ff_hub_end     = z_ff_face - ff_overall;            // -104.5
+z_pipe_front     = z_ff_face - ff_z;                  //  -16.5
+z_pipe_rear      = z_pipe_front - pipe_length;        // -220.5
+z_cap_socket_end = z_pipe_rear + cap_socket_depth;    // -159.0 (front edge of cap)
+z_cap_inner      = z_pipe_rear - cap_gap;             // -220.5
+z_cap_rear       = z_cap_inner - cap_base;            // -231.5
 
-exposed_pipe     = z_ff_hub_end - z_cap_socket_end;   // 82 mm
+exposed_pipe     = z_ff_hub_end - z_cap_socket_end;   // 54.5 mm
 // Clamp as far REAR as possible on the exposed pipe: the housing is nose-heavy
 // and the zero-moment point lies behind the cap, so every mm rearwards
 // reduces the pitch moment on the ball joint.
-z_clamp          = z_cap_socket_end + clamp_width / 2 + 5;   // -138.5
+z_clamp          = z_cap_socket_end + clamp_width / 2 + 5;   // -144.0 (15 mm from cap edge)
 // Wall behind the housing: perpendicular to the optical axis (camera looks +Z)
-wall_z           = z_clamp - arm_len - lifter_depth;  // -348.5
-base_ball_z      = wall_z + lifter_depth;             // -288.5 (arm to z_clamp = 150 mm)
-wall_clearance   = z_cap_rear - wall_z;               // 116: cap rear -> wall
+wall_z           = z_clamp - arm_len - lifter_depth;  // -354.0
+base_ball_z      = wall_z + lifter_depth;             // -294.0 (arm to z_clamp = 150 mm)
+wall_clearance   = z_cap_rear - wall_z;               // 122.5: cap rear -> wall
 
-cavity_length    = z_pmma_rear - z_cap_inner;         // 214.5 (window inner face -> cap inner bottom)
-overall_length   = -z_cap_rear;                       // 232.5 (excl. bolt heads & gland)
+cavity_length    = z_pmma_rear - z_cap_inner;         // 212.5 (window inner face -> cap inner bottom)
+overall_length   = -z_cap_rear;                       // 231.5 (excl. bolt heads & gland)
 
 bolt_stack = pad_thick + washer_thick + pmma_thick + gasket_thick
-           + ff_thick + washer_thick + nut_h;         // uncompressed gasket = worst case (50.5)
+           + ff_thick + washer_thick + nut_h;         // uncompressed gasket = worst case (49.5)
 
 /* Camera positions (camera face held cam_face_gap behind the window inner face) */
 z_cam_face       = z_pmma_rear - cam_face_gap;        // -10.2
@@ -197,7 +198,7 @@ z_cage_front     = z_pmma_rear - cradle_front_clr;    //  -8.5 (cage front face 
                                                       //        for camera_cradle.scad)
 z_plate_front    = z_cam_rear - plate_foam_c;         // -101.96 (cradle rear plate,
                                                       //        foam disc between plate & camera)
-rear_free        = z_stub_end - z_cap_inner;          // 114 mm free bore behind the
+rear_free        = z_stub_end - z_cap_inner;          // 112 mm free bore behind the
                                                       // camera stub, to the cap INNER
                                                       // BOTTOM (the real back wall; the
                                                       // pipe bore is open through the cap)
@@ -236,7 +237,7 @@ z_plug_boot      = z_stub_end - cam_cable_run;            // -128.5
 z_plug_tip       = z_plug_boot - rj45_plug_len;           // -151.5
 z_ks_face        = z_plug_tip + rj45_plug_insert;         // -139.5
 z_ks_rear        = z_ks_face - ks_len;                    // -169.5
-ext_cable_run    = z_ks_rear - z_cap_inner;               // 53.0
+ext_cable_run    = z_ks_rear - z_cap_inner;               // 51.0
 rj45_plug_diag   = sqrt(rj45_plug_w^2 + rj45_plug_h^2);   // 14.52
 ks_outer_r       = sqrt((ks_w / 2)^2 + (ks_h / 2)^2);     // 12.15
 ks_cross_diag    = sqrt(ks_w^2 + ks_h^2);                 // 24.30

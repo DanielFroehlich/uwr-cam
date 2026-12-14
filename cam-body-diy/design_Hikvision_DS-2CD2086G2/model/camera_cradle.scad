@@ -2,7 +2,7 @@
  * ============================================================================
  * DIY Underwater Camera Housing (Hikvision) - Camera Retention Cradle
  * Target Camera: Hikvision DS-2CD2086G2-IU/C (intact bullet barrel)
- * Target Pipe  : PVC-U d110 x 4.2 (MCM 030111, bore 100.2 ... 102.0 with tolerances)
+ * Target Pipe  : PVC-U d110 x 4.2 (PVC-Welt AR0110.P10, bore 100.2 ... 101.6 with tolerances)
  * ============================================================================
  * Local coordinates: Z = 0 is the cage FRONT face (towards the window);
  * -Z points towards the rear. Y+ = 12 o'clock. No rotation needed: the
@@ -107,7 +107,7 @@ shoulder_z        = cam_face_local - cam_step_z;                // rear face of 
 cam_rear_local    = cam_face_local - cam_core_len;              // -91.26
 plate_front_local = cam_rear_local - plate_foam_c;              // -93.46
 plate_rear_local  = plate_front_local - plate_thick;            // -98.46
-cage_total_local  = z_cage_front - z_cap_inner;                 // 214.0
+cage_total_local  = z_cage_front - z_cap_inner;                 // 212.0
 leg_len           = cage_total_local + plate_rear_local;        // leg starts at plate rear
 rail_z_from       = -front_ring_h;
 rail_z_to         = plate_rear_local;

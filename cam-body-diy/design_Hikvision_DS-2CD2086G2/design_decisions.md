@@ -25,23 +25,23 @@ behind the window must pass this bore or stay inside the pipe. The new cradle cl
 
 ## D2 — Hull size: d110, not d140
 
-**Decision.** PVC-U pressure pipe d110, wall 4.2 mm (MCM 030111, SDR 26). Same nominal series as the
+**Decision.** PVC-U pressure pipe d110, wall 4.2 mm (PVC-Welt AR0110.P10, SDR 26). Same nominal series as the
 Dahua d140 × 5.4 mm pipe.
 
 **Why.** The Hikvision bullet barrel is Ø 68.0 mm (Ø 70.0 mm at mid-length). The d140 bore
 (Ø 127.6 … 129.6 mm) would leave 57 mm of annular clearance, about 1.6 L of extra air, and a 1.7 kg
-flange. The d110 bore (Ø 101.6 mm, band 100.2 … 102.0 mm) leaves 16 mm of clearance. It fits the
+flange. The d110 bore (Ø 101.6 mm, published band 100.2 … 101.6 mm) leaves 16 mm of clearance. It fits the
 cradle and the service loop with margin.
 
 **Consequence — buoyancy.** A smaller flange removes about 560 g of sinking mass, but the d110 pipe
 lifts only 7.52 g per mm instead of 12.2 g per mm. A buoyancy-driven length would be ≈ 384 mm. The
 final decision (D9) waives the positive-buoyancy requirement and fixes the length by packing at
-**L = 204 mm**. That gives 114 mm of free bore behind the camera and a sinking housing (−1.05 kg).
+**L = 204 mm**. That gives 112 mm of free bore behind the camera and a sinking housing (≈ −1.05 kg
+with the original estimates; ⚠ re-weigh the PVC-Welt flange/cap).
 
-**Consequence — sourcing.** All d110 catalogue numbers are new. They belong to the same supplier
-families that the Dahua design already used (MCM Systeme / Cepex, diconfa). The flange and pipe
-numbers were checked against supplier data during planning; the cap dimensions are unpublished and
-must be measured (⚠).
+**Consequence — sourcing.** All d110 catalogue numbers are new. The pipe, flange, cap, clamp and
+adhesive now come from PVC-Welt/HTC; the gasket remains from diconfa. The flange and pipe data were
+checked against the supplier pages; the flange web bore and the cap base are still ⚠ measure items.
 
 ## D3 — Front closure and bolt set
 
@@ -79,7 +79,7 @@ steel-on-steel joint. 8 N·m is the working value. Above 10 N·m the PMMA can cr
 | Flange plate | 23.0 mm |
 | Washer DIN 9021 | 2.5 mm |
 | Nut DIN 985 M10, self-locking | 10.0 mm |
-| **Total stack** | **50.5 mm** |
+| **Total stack** | **49.5 mm** |
 | Bolt DIN 933 M10 × 60 | 60 mm → 9.5 mm through the nut, ≥ 6 full threads |
 
 The assert() in `model/housing_params.scad` checks this stack against the bolt length.
@@ -154,7 +154,7 @@ creep inspection step in the QA protocol.
 the **lifter bar** (the wall-fixed part), with a 60 … 80 mm slack loop between the gland and the
 clip. After the clip it runs down the wall.
 
-**Why.** The wall sits 116 mm behind the cap (D8). The cable cannot run forward past the cap. The
+**Why.** The wall sits 122.5 mm behind the cap (D8). The cable cannot run forward past the cap. The
 natural route is out through the gap and down the wall. The P-clip on the fixed lifter takes an axial
 pull before it reaches the gland. The slack loop absorbs pan and tilt of the housing relative to the
 lifter. The gland carries sealing only.
@@ -169,12 +169,12 @@ looks away from the wall into the pool and its cap faces the wall. Off-the-shelf
 lifter (2 × Ø 118 mm pads side by side, lever actuation, aluminium body) on the tiled wall. The pads
 sit on the wall face; the aluminium bar stands 20 mm off it, with a bridge extending forward to a
 1" scuba base ball. A **150 mm** 1" double-ball clamp arm runs rearward along the axis, beside the
-housing, to the 1" ball on a rubber-lined A4 pipe clamp at the rear exposed pipe. The clamp sits
-20 mm from the cap edge, at the rearmost point of the 82 mm exposed pipe.
+housing, to the 1" ball on a V4A rubber-lined pipe clamp at the rear exposed pipe. The clamp sits
+15 mm from the cap edge, at the rearmost point of the 54.5 mm exposed pipe.
 
 **Why this geometry.** The cameras must look across the pool, not along the wall. With the wall
-behind, the cap-to-wall clearance is 116 mm. That is enough for the cable route (D7) and for the
-± 45° articulation: the furthest housing point is about 174 mm from the ball, and the wall is
+behind, the cap-to-wall clearance is 122.5 mm. That is enough for the cable route (D7) and for the
+± 45° articulation: the furthest housing point is about 180 mm from the ball, and the wall is
 210 mm behind the ball, so the housing clears the wall through the full sweep. A 90 mm arm would
 leave only 56 mm and block the rearward pan. The lifter mass and volume are part of the recorded
 buoyancy balance.
@@ -208,18 +208,18 @@ real part (target ≥ 3 N·m) before deployment.
 
 **Decision.** The hull length is **fixed by packing, not by buoyancy**: L = 204 mm. The original
 +200 … +400 g net-lift requirement is **waived**. The complete assembly has a net lift of
-**−1.05 kg** and sinks.
+**≈ −1.05 kg** (⚠ re-weigh the PVC-Welt flange/cap) and sinks.
 
 **Why this length.** The camera needs a service space behind the cable stub. The camera specification
 requires at least 50 mm. The real back wall is the cap inner bottom, so the free depth is
-L − 90 mm. L = 204 mm gives 114 mm (2.3 × the minimum) and keeps the clamp on the exposed pipe
-(82 mm). The lower bound would be 172 mm (clamp), which still gives 82 mm; 204 mm keeps margin for the
-termination stack and a clean cable loop.
+L − 92 mm with the PVC-Welt flange/cap. L = 204 mm gives 112 mm (2.2 × the minimum) and keeps the
+clamp on the exposed pipe (54.5 mm). The lower bound would be ≈190 mm (40 mm clamp seat); 204 mm
+keeps margin for the termination stack and a clean cable loop.
 
 **Requirement deviation — recorded.** `requirements/requirements_decision.md` and
 `requirements.md` ask for positive buoyancy so that a detached housing floats up. This design does
 not do that. It is a conscious product decision: the user accepts a sinking housing in exchange for
-a hull that is 180 mm shorter (overall ≈ 255 mm instead of ≈ 441 mm). A sinking housing at 5.25 m is
+a hull that is 180 mm shorter (overall ≈ 254 mm instead of ≈ 441 mm). A sinking housing at 5.25 m is
 recoverable by a diver.
 
 **Consequence — recovery lanyard is mandatory.** Every deployment uses a line from the housing to the
@@ -266,7 +266,7 @@ bosses.
 **Why PETG.** PETG resists chlorinated pool water for years. It has good layer bonding and low
 moisture uptake compared with PA. It is widely available from print services. ASA has better UV
 resistance but the part never sees sunlight. PA12 SLS gives the best isotropy and needs no
-supports; it is the choice for the 214 mm cage when an FDM printer cannot hold the tolerance.
+supports; it is the choice for the 212 mm cage when an FDM printer cannot hold the tolerance.
 
 **Print orientation.** Print the cage lying on one rail side, pins vertical if possible, so the pin
 layers are perpendicular to the pin axis. The 3.5 mm legs need supports at this length, or SLS.
@@ -292,9 +292,9 @@ module (no punch-down tool) keeps the field tool list to a crimper. The camera i
 Mbit, so 100BASE-TX is enough for the 8 MP stream (encoder maximum 16 Mbit/s). All four pairs are
 kept for PoE Mode A/B.
 
-**Why it fits.** The free bore behind the stub is 114 mm. The nominal stack is 61 mm (camera cable
-run 20 + exposed plug body 11 + keystone 30), leaving 53 mm of axial spare and an external cable run
-of 53 mm. The plug cross-section is 11.7 × 8.6 mm (diagonal 14.5), so it passes the Ø 22 cradle-plate
+**Why it fits.** The free bore behind the stub is 112 mm. The nominal stack is 61 mm (camera cable
+run 20 + exposed plug body 11 + keystone 30), leaving 51 mm of axial spare and an external cable run
+of 51 mm. The plug cross-section is 11.7 × 8.6 mm (diagonal 14.5), so it passes the Ø 22 cradle-plate
 hole during service; the keystone cross-section is 14.5 × 19.5 mm (diagonal 24.3), so it stays
 behind the plate. The keystone clears the cradle legs by about 34 mm; the desiccant is the closest
 item and must be kept out of the floating stack's sag path.
@@ -335,14 +335,14 @@ easier end to field-crimp. The electrical topology and pinout are unchanged.
 1. Rear-hole pitch circle diameter, angular spacing, true depth and chassis-screw depth of the camera.
 2. Axial position and length of the Ø 70.0 mid-band, and confirmation that Ø 70.0 is the global maximum.
 3. Front glass diameter (confirms the light-cone estimate; the shoulder design does not depend on it).
-4. Cap geometry: socket depth, base thickness (must be ≥ 8 mm), dome volume, mass.
+4. Cap geometry: socket depth, base thickness (PVC-Welt AF0819 nominal ≈11 mm, must be ≥ 8), mass.
 5. Flange hub diameter and web bore on the real part.
 6. Suction lifter: exact product, pad material, mass and displacement (dunk-weigh), one-hand lever under water.
 7. 1" ball clamp holding torque (target ≥ 3 N·m).
 8. Camera pigtail before cutting: connector type and length, conductor count and gauge, jacket OD,
    colour code, DC branch, and cable length from the stub to the connector.
 9. Keystone + plug: measure the DIGITUS face/snap-in/body dimensions and the plug dimensions;
-   confirm the 114 mm stack fit, the Ø 22 plate-hole pass-through, the desiccant/leg clearance, the
+   confirm the 112 mm stack fit, the Ø 22 plate-hole pass-through, the desiccant/leg clearance, the
    T568B link, PoE and the shield bond. Weigh the module + plug and update the mass row.
 10. Confirm the camera runs on PoE with the DC branch cut and sealed.
 11. Confirm the floating keystone/plug sag, bend radius and desiccant placement; relocate or shorten

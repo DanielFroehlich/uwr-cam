@@ -43,7 +43,7 @@ Your task is to develop a complete, actionable DIY underwater camera housing des
       8P8C RJ45 plug is crimped to the camera cable (T568B); the DC branch is cut and sealed
       (accepted).
     - Clearance behind the camera for cable connection and service loop: at least 5 cm, 10 cm
-      preferred. The housing provides 114 mm.
+      preferred. The housing provides 112 mm.
   - Electrical power dissipation: max. 7.2 W (PoE) — see camera spec.
   - Disable the IR illuminator in the housing configuration to prevent internal flare.
   - Internal steady-state temperature must not exceed the camera's maximum rated operating temperature (+60 °C).

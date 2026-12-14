@@ -36,7 +36,7 @@ Hand tools only. Read the complete guide before you buy or cut anything. The num
 |---|---|
 | Safety glasses | drilling, solvent weld |
 | Nitrile gloves | solvent weld, silicone grease |
-| PVC-U adhesive and cleaner (Tangit set) | flange and cap weld |
+| PVC-U adhesive and cleaner (PVC-Welt/HTC THF-free, 250 ml each) | flange and cap weld |
 | Silicone grease (a thin film, O-ring only) | gland O-ring |
 | Clean water and soft cloth | PMMA cleaning only |
 | Dry paper towels | immersion test (QA) |
@@ -50,9 +50,10 @@ Measure each item and write the value in `model/housing_params.scad`. Then open 
 
 | Item | Parameter | Expectation |
 |---|---|---|
-| Pipe bore at both ends, several angles | `pipe_id_min`, `pipe_id_max` | 100.2 … 102.0 mm |
-| Flange web bore, hub OD, plate thickness, socket depth | `ff_web_bore`, `ff_hub_od`, `ff_thick`, `ff_socket_depth` | web bore ≥ camera 70 + clearance |
-| Cap socket depth, base thickness, dome depth, OD, mass | `cap_socket_depth`, `cap_base`, `cap_gap`, `cap_od` | base ≥ 8 mm |
+| Pipe bore at both ends, several angles | `pipe_id_min`, `pipe_id_max` | 100.2 … 101.6 mm |
+| Flange web bore, hub OD, plate thickness, overall height, socket depth, web thickness | `ff_web_bore`, `ff_hub_od`, `ff_thick`, `ff_overall`, `ff_socket_depth`, `ff_z` | web bore ≥ camera 70 + clearance; PVC-Welt nominal 105.8 / 131 / 22 / 94 / 88 / 6 |
+| Cap socket depth, base thickness, closed-end wall, OD, mass | `cap_socket_depth`, `cap_base`, `cap_gap`, `cap_od` | flat cap; base ≥ 8 mm; nominal 61.5 / 11 / 0 / 125 |
+| Clamp width and ball-boss interface | `clamp_width`, `ball_x` | PVC-Welt V4A clamp: 20 mm wide, M8/M10 boss |
 | Camera rear-hole PCD, angles, hole depth, chassis-screw depth | `cam_rear_hole_pcd`, `cam_rear_hole_angles`, `cam_hole_depth`, `cam_screw_depth` | depth > 8 mm |
 | Camera front glass OD | `cam_glass_od` | about 60 mm |
 | Camera mid-band position and length | `cam_mid_band_ctr`, `cam_mid_band_len` | — |
@@ -77,10 +78,12 @@ the camera cable. The plug must pass with light force; the keystone must not pas
 The hull length is fixed by packing. The housing sinks by design (`design_decisions.md` D9); the
 length is not set by buoyancy.
 
-1. The cut length is **L = 204 mm**. This gives 114 mm of free bore behind the camera, 82 mm of
-   exposed pipe for the clamp, and a net lift of about −1.05 kg.
+1. The cut length is **L = 204 mm**. This gives 112 mm of free bore behind the camera and
+   ≈54.5 mm of exposed pipe for the clamp. The net lift is about −1.05 kg with the original parts;
+   re-weigh the PVC-Welt flange/cap (see `mechanical_design.md` §5).
 2. If your camera or your termination stack needs more space, you may cut up to 220 mm. The lower
-   limit is 172 mm (clamp seat), but it leaves little margin.
+   limit is about 190 mm (40 mm clamp seat); 172 mm no longer leaves room for the clamp with the
+   PVC-Welt flange/cap.
 3. Mark 204 mm on the pipe from one square-cut end. Cut it.
 4. Deburr both ends inside and outside. Chamfer the outside edge about 1 mm. The socket weld needs a
    clean, dry surface.
@@ -130,9 +133,9 @@ length is not set by buoyancy.
    4 … 6 N·m. Never above 8 N·m. Leave the dome nut and the elastomer insert off: they must be slid
    onto the external cable before the keystone is punched, and they cannot pass over it.
 3. Fit the rubber liner into the rear pipe clamp. Put the clamp on the rear exposed pipe at Z =
-   −138.5 mm (20 mm from the cap edge). Do not tighten it fully yet.
+   −144 mm (15 mm from the cap edge; 5 mm clamp-edge gap). Do not tighten it fully yet.
 4. Fit the P-clip on the lower edge of the lifter bar.
-5. Check the ball on the clamp ear. Tighten the clamp screw by hand.
+5. Check the ball on the clamp boss. Tighten the clamp screw by hand.
 
 ## 9. Terminate the external cable (keystone) and the camera cable (RJ45 plug)
 
@@ -174,7 +177,7 @@ gland or the Ø 22 cradle-plate hole. If you punch it down too early, you cannot
 9. After the test, unplug the camera plug. The keystone cannot pass the Ø 22 cradle-plate hole, so
    it must stay outside the cradle while the camera is inserted. Measure the finished termination
    stack: camera cable run + plug + keystone. Record the keystone rear position. The stack is about
-   61 mm at the default settings and must leave 30 mm or more of bend/slack in the 114 mm free bore.
+   61 mm at the default settings and must leave 30 mm or more of bend/slack in the 112 mm free bore.
 
 ## 10. Install the camera, cradle and termination
 
@@ -193,7 +196,7 @@ gland or the Ø 22 cradle-plate hole. If you punch it down too early, you cannot
    keystone. The camera, cradle, plug and keystone are one unit.
 6. Insert the unit into the pipe from the front, keystone first. The external cable trails through
    the gland. As the unit goes in, pull the extra external cable back out through the gland from
-   outside until the internal run is about 53 mm with a gentle bow. Do not pull the camera by the
+   outside until the internal run is about 51 mm with a gentle bow. Do not pull the camera by the
    cable, and do not pull against the camera.
 7. Push the unit until the three cradle legs touch the cap inner bottom. The front collar must clear
    the flange web bore. The keystone floats behind the cradle plate in the free bore.
@@ -227,7 +230,7 @@ camera with the latch engaged.
 
 1. Install the 1" base ball on the lifter bridge with the M8 A4 bolt and the two nylon isolation
    washers.
-2. Install the 1" housing ball on the clamp ear.
+2. Install the 1" housing ball on the clamp's M8/M10 boss.
 3. Connect the balls with the **150 mm** double-ball arm. The wall stays behind the housing; the
    lens points into the pool. Set a medium clamp force to start.
 4. Attach the suction lifter to the wall: clean the tile area first, set each lever, pull each pad
@@ -243,7 +246,7 @@ camera with the latch engaged.
 
 | Part | File | Material | Print settings | Notes |
 |---|---|---|---|---|
-| Camera retention cradle | `model/camera_cradle.scad` | PETG | 0.2 mm layers, 4 perimeters, 30 % gyroid, pins 100 % | 214 mm long; SLS (PA12) recommended; FDM needs supports under the legs |
+| Camera retention cradle | `model/camera_cradle.scad` | PETG | 0.2 mm layers, 4 perimeters, 30 % gyroid, pins 100 % | 212 mm long; SLS (PA12) recommended; FDM needs supports under the legs |
 | Flange spacer ring | — | — | — | **Not used.** The full-face gasket backs the whole window. |
 
 ### 13.2 Material selection for chlorinated pool water
