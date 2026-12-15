@@ -15,7 +15,7 @@ the diagrams.*
 The housing has one pressure opening. The front viewport is also the service opening (see
 `design_decisions.md` D1). The parts, front to rear:
 
-1. 8 × M10 bolt set, EPDM pads and DIN 9021 washers
+1. 8 × M10 bolt set, NBR protection washers and DIN 9021 washers
 2. PMMA window Ø 220 × 8
 3. Full-face EPDM gasket, EN 1514-1 Form FF DN100 (Ø 220 × Ø 120 × 3, compressed 2.5)
 4. Festflansch d110 / DN100 (glued socket flange, PVC-Welt AF0704.000.110)
@@ -56,7 +56,7 @@ Derived quantities (echoed by `full_assembly.scad`):
 | Free bore behind the camera stub | 112 mm to the cap inner bottom (spec: ≥ 50 mm) |
 | Termination stack | 61 mm (camera cable run 20 + exposed plug 11 + keystone 30) |
 | External cable run | 51 mm (keystone rear to cap inner bottom) |
-| Bolt stack, free gasket | 49.5 mm (bolt 60 mm) |
+| Bolt stack, free gasket | 50.5 mm (bolt 60 mm) |
 
 ## 2. Component dimensions
 
@@ -64,10 +64,10 @@ Derived quantities (echoed by `full_assembly.scad`):
 |---|---|---|
 | Pipe PVC-U d110 PN10, SDR 26 | OD 110, wall 4.2 (minimum), ID 101.6; published bore band 100.2 … 101.6 | PVC-Welt AR0110.P10 |
 | Festflansch d110 / DN100 | OD 220, plate 22, overall 94, web 6, socket 88, PCD 180, 8 × Ø18, hub OD 131, bore ≈Ø105.8 | PVC-Welt AF0704; web bore ⚠ |
-| Gasket EN 1514-1 FF DN100 | 220 × 120 × 3, 8 × Ø 18 on PCD 180 | diconfa; hole pattern ⚠ |
+| Gasket EN 1514-1 FF DN100 | 220 × 120 × 3, 8 × Ø 18 on PCD 180 | diconfa DCK-231, DN100 PN10; hole pattern confirmed |
 | PMMA window | Ø 220 × 8, 8 × Ø 18 on PCD 180, polished edges | |
 | Bolts | M10 × 60 DIN 933 A4-70; washers DIN 9021 10.5 × 30 × 2.5; nuts DIN 985 | |
-| EPDM pads | 10.5 × 30 × 1.5 under each front washer | |
+| NBR protection washers | 30 × 10.5 × 2.5 under each front A4 washer (protection only, not the main seal) | |
 | Klebekappe d110 | flat cap, socket 61.5, base ≈11, gap 0, OD 125 | PVC-Welt AF0819; dimensions ⚠ |
 | Cable gland | brass nickel-plated, M16 × 1.5, IP68, clamp 4 … 8 mm, O-ring on the outer face | product ⚠ |
 | Camera | Ø 68.0 front/rear, Ø 70.0 mid, core 89.56, total 98.3, stub Ø 17.5 × 8, 365 g | measured spec |
@@ -211,7 +211,7 @@ Values marked ⚠ must be replaced by weighed values. The housing is **negative*
 |---|---:|---:|---:|
 | PMMA window Ø 220 × 8 | 362 | 304 | −58 |
 | Gasket 220 / 120 × 3 | 80 | 67 | −13 |
-| 8 × M10 bolt sets (bolt, 2 washers, nut, pad) | 478 | 60 | −418 |
+| 8 × M10 bolt sets (bolt, 2 washers, nut, NBR washer) | 478 | 60 | −418 |
 | Festflansch d110 / DN100 (PVC-Welt) ⚠ | 1050 | 740 | −310 |
 | PVC-U pipe d110 × 4.2, L = 204 | 404 | 285 | −119 |
 | Klebekappe d110 (PVC-Welt, flat) ⚠ | 140 | 99 | −41 |

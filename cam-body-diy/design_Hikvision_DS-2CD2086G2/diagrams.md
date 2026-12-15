@@ -87,7 +87,7 @@ The pipe is hidden in this view to show the internal stack. Explode distance 45 
 
 | Order (front to rear) | Part |
 |---|---|
-| 1 | Bolt set: EPDM pads, DIN 9021 washers, M10 × 60 bolts, nuts |
+| 1 | Bolt set: NBR protection washers, DIN 9021 washers, M10 × 60 bolts, nuts |
 | 2 | PMMA window Ø 220 × 8 |
 | 3 | Full-face EPDM gasket 220 / 120 × 3 |
 | 4 | Festflansch d110 / DN100 |
@@ -103,13 +103,14 @@ plug are inside the rear bore, behind the cradle plate.
 
 ![Front port section: window, gasket, flange, bolt stack and camera front](model/renders/front_port_seal.png)
 
-Side section through the front closure. From the outside in: bolt head, washer, EPDM pad, PMMA
+Side section through the front closure. From the outside in: bolt head, A4 washer, NBR protection
+washer, PMMA
 window, gasket, flange plate, then the camera front with the cradle collar and the shoulder stop.
 
 | Layer | Thickness |
 |---|---|
-| EPDM pad | 1.5 mm |
 | Washer DIN 9021 | 2.5 mm |
+| NBR protection washer | 2.5 mm |
 | PMMA window | 8.0 mm |
 | Gasket, compressed | 2.5 mm (free 3.0) |
 | Flange plate | 22 mm |

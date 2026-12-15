@@ -50,7 +50,7 @@ bolt_hole_dia    = 18.0;
 
 /* [Full-face EPDM/SBR gasket EN 1514-1 Form FF, DN100 PN10 (diconfa.de)] */
 gasket_od        = 220.0;
-gasket_id        = 120.0;  // diconfa EPDM/SBR DN100 PN10, 220 x 120 x 3, 8x18 on PCD 180 ⚠ MEASURE holes
+gasket_id        = 120.0;  // diconfa DCK-231 DN100 PN10: 220 x 120 x 3, 8x18 on PCD 180
 gasket_thick     = 3.0;
 gasket_compressed= 2.5;    // ~17 % compression at 8 N·m
 
@@ -67,7 +67,7 @@ bolt_head_h      = 6.4;
 washer_od        = 30.0;   // DIN 9021 10.5 x 30 x 2.5
 washer_id        = 10.5;
 washer_thick     = 2.5;
-pad_thick        = 1.5;    // EPDM pad under front washer (protects PMMA)
+pad_thick        = 2.5;    // NBR protection washer under the front A4 washer (not a seal)
 nut_h            = 10.0;   // DIN 985 M10
 thread_pitch     = 1.5;
 bolt_torque_nm   = 8;      // 6-10 N·m, crosswise, 3 passes; gasket stress ~1.3 MPa
@@ -188,7 +188,7 @@ cavity_length    = z_pmma_rear - z_cap_inner;         // 212.5 (window inner fac
 overall_length   = -z_cap_rear;                       // 231.5 (excl. bolt heads & gland)
 
 bolt_stack = pad_thick + washer_thick + pmma_thick + gasket_thick
-           + ff_thick + washer_thick + nut_h;         // uncompressed gasket = worst case (49.5)
+           + ff_thick + washer_thick + nut_h;         // uncompressed gasket = worst case (50.5)
 
 /* Camera positions (camera face held cam_face_gap behind the window inner face) */
 z_cam_face       = z_pmma_rear - cam_face_gap;        // -10.2

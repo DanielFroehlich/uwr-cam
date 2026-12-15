@@ -72,17 +72,20 @@ steel-on-steel joint. 8 N·m is the working value. Above 10 N·m the PMMA can cr
 
 | Layer (from outside) | Thickness |
 |---|---|
-| EPDM pad, DIN 9021 size, protects the PMMA | 1.5 mm |
 | Washer DIN 9021 10.5 × 30 × 2.5 | 2.5 mm |
+| NBR protection washer 30 × 10.5 × 2.5, under the A4 washer (protection only) | 2.5 mm |
 | PMMA window | 8.0 mm |
 | Gasket, free thickness (worst case) | 3.0 mm |
-| Flange plate | 23.0 mm |
+| Flange plate (PVC-Welt) | 22.0 mm |
 | Washer DIN 9021 | 2.5 mm |
 | Nut DIN 985 M10, self-locking | 10.0 mm |
-| **Total stack** | **49.5 mm** |
-| Bolt DIN 933 M10 × 60 | 60 mm → 9.5 mm through the nut, ≥ 6 full threads |
+| **Total stack** | **50.5 mm** |
+| Bolt DIN 933 M10 × 60 | 60 mm → 9.5 mm beyond the nut face, ≥ 6 full threads |
 
 The assert() in `model/housing_params.scad` checks this stack against the bolt length.
+
+The NBR protection washer is accepted as a protection-only part. NBR can swell/age in chlorinated
+water; inspect and replace it at service. It is not the pressure seal.
 
 ## D5 — Camera retention: pins for rotation, a hard shoulder for the axial datum
 

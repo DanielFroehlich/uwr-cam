@@ -25,7 +25,7 @@ cam-body-diy/
 │   ├── design_decisions.md                    # Decisions: d110 hull, pins, brass gland, buoyancy, mount
 │   ├── mechanical_design.md                   # Dimensions, stack-up, clearances, buoyancy, moments
 │   ├── diagrams.md                            # All views with key dimension tables
-│   ├── bom.md                                 # Bill of materials, EU suppliers (≈ €229.77)
+│   ├── bom.md                                 # Bill of materials, EU suppliers (≈ €232.62)
 │   ├── build_guide.md                         # Hand-tool build guide + 3D print materials
 │   ├── qa_protocol.md                         # Immersion/vacuum tests, maintenance, game-day checklist
 │   └── model/
@@ -67,7 +67,7 @@ cam-body-diy/
 | Buoyancy | System **≈ −1.05 kg at 204 mm: it SINKS** (requirement +200…+400 g waived, see D9). ⚠ Re-weigh the PVC-Welt flange/cap. **Recovery lanyard mandatory.** Overall length ≈ 254 mm | [mechanical_design.md](design_Hikvision_DS-2CD2086G2/mechanical_design.md) |
 | Moments | ≈ 0.9 N·m net static at the housing ball. ⚠ Clamp holding torque to be measured (target ≥ 3 N·m) | [mechanical_design.md](design_Hikvision_DS-2CD2086G2/mechanical_design.md) |
 | Fogging | ≈ 1.3 L air, 10 g indicating silica gel, IR disabled | [design_decisions.md](design_Hikvision_DS-2CD2086G2/design_decisions.md) |
-| Cost | **≈ €229.77** housing and mount hardware (excluding camera) | [bom.md](design_Hikvision_DS-2CD2086G2/bom.md) |
+| Cost | **≈ €232.62** housing and mount hardware (excluding camera) | [bom.md](design_Hikvision_DS-2CD2086G2/bom.md) |
 
 ## Key specifications (Legacy Dahua Design)
 

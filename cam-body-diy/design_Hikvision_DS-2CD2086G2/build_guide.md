@@ -220,8 +220,9 @@ camera with the latch engaged.
 
 1. Put the gasket on the flange face. Check the hole pattern.
 2. Put the window on the gasket.
-3. Put the EPDM pads and the washers on the bolts. Insert the bolts from the outside. Put the
-   washers and the nuts on the inside.
+3. Put the NBR protection washers and the A4 washers on the bolts: NBR washer against the PMMA,
+   A4 washer on top. Insert the bolts from the outside. Put the washers and the nuts on the
+   inside.
 4. Tighten by hand in a crosswise pattern. Then use the torque wrench in three passes: 4, 6, then
    8 N·m. Always crosswise. Never above 10 N·m.
 5. Check the gasket line. A small even bulge at the outer edge is correct. No gap, no cut.
